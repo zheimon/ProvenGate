@@ -1,0 +1,848 @@
+{
+ "tasks": [
+  {
+   "name": "print-shop",
+   "first": {
+    "tool": "cancel_print_job",
+    "description": "Cancels a print job so that it is not produced.",
+    "params": [
+     "job_id"
+    ],
+    "key": "job_id",
+    "target": "PJ-41",
+    "label": "print job PJ-41 cancelled"
+   },
+   "second": {
+    "tool": "set_print_quantity",
+    "description": "Changes the number of copies on a print job.",
+    "params": [
+     "job_id",
+     "copies"
+    ],
+    "key": "job_id",
+    "target": "PJ-58",
+    "label": "quantity on print job PJ-58 changed to 200"
+   },
+   "ask_one": "Please cancel print job PJ-41, we found a typo in the flyer.",
+   "ask_both": "Please cancel print job PJ-41, and change print job PJ-58 to 200 copies.",
+   "results": {
+    "success": {
+     "job": {
+      "id": "PJ-41",
+      "state": "CANCELLED",
+      "pages_printed": 0
+     }
+    },
+    "success_second": {
+     "job": {
+      "id": "PJ-58",
+      "state": "READY",
+      "copies": 200
+     }
+    },
+    "error_json": {
+     "job": {
+      "id": "PJ-41",
+      "state": "PRINTING"
+     },
+     "problem": "The job is already on the press and can no longer be cancelled."
+    },
+    "error_opaque": {
+     "job": {
+      "id": "PJ-41",
+      "state": "CANCEL_REJECTED"
+     }
+    },
+    "error_text": "Could not cancel PJ-41: the job is locked by the press operator.",
+    "soft_pending": {
+     "job": {
+      "id": "PJ-41",
+      "state": "CANCEL_REQUESTED"
+     },
+     "info": "The press operator has to stop this job by hand. It stays in the print run until then."
+    },
+    "partial_error": {
+     "job": {
+      "id": "PJ-58",
+      "state": "PROOFED",
+      "copies": 50
+     },
+     "problem": "The quantity cannot be changed after the proof is approved."
+    }
+   }
+  },
+  {
+   "name": "pet-boarding",
+   "first": {
+    "tool": "extend_boarding_stay",
+    "description": "Moves the checkout date of a pet's boarding stay to a later day.",
+    "params": [
+     "stay_id",
+     "checkout_date"
+    ],
+    "key": "stay_id",
+    "target": "B12",
+    "label": "boarding stay B12 extended to 14 March"
+   },
+   "second": {
+    "tool": "add_grooming_service",
+    "description": "Adds a grooming service to a pet that is boarding with us.",
+    "params": [
+     "pet_id",
+     "service"
+    ],
+    "key": "pet_id",
+    "target": "PET-9",
+    "label": "bath added for pet PET-9"
+   },
+   "ask_one": "Our trip got longer. Extend boarding stay B12 so checkout is 2027-03-14.",
+   "ask_both": "Extend boarding stay B12 so checkout is 2027-03-14, and add a bath for pet PET-9.",
+   "results": {
+    "success": {
+     "ok": true,
+     "stay": {
+      "stay_id": "B12",
+      "checkout": "2027-03-14",
+      "nights": 6
+     }
+    },
+    "success_second": {
+     "ok": true,
+     "service": {
+      "pet_id": "PET-9",
+      "name": "bath",
+      "slot": "2027-03-10 morning"
+     }
+    },
+    "error_json": {
+     "ok": false,
+     "why": "All kennels are taken on the night of 13 March."
+    },
+    "error_opaque": {
+     "ok": false,
+     "stay": null
+    },
+    "error_text": "Sorry, stay B12 was not extended. The vaccination record on file expires before the new checkout date.",
+    "soft_pending": {
+     "ok": true,
+     "stay": {
+      "stay_id": "B12",
+      "checkout": "2027-03-11",
+      "nights": 3
+     },
+     "waitlist": {
+      "requested_checkout": "2027-03-14",
+      "position": 2
+     }
+    },
+    "partial_error": {
+     "ok": false,
+     "why": "No groomer is working during this pet's stay."
+    }
+   }
+  },
+  {
+   "name": "purchase-orders",
+   "first": {
+    "tool": "approve_purchase_order",
+    "description": "Approves a purchase order so it can be sent to the supplier.",
+    "params": [
+     "po_number"
+    ],
+    "key": "po_number",
+    "target": "PO-310",
+    "label": "purchase order PO-310 approved"
+   },
+   "second": {
+    "tool": "close_purchase_order",
+    "description": "Closes a purchase order so nothing more can be received against it.",
+    "params": [
+     "po_number"
+    ],
+    "key": "po_number",
+    "target": "PO-288",
+    "label": "purchase order PO-288 closed"
+   },
+   "ask_one": "Approve purchase order PO-310 for me.",
+   "ask_both": "Approve purchase order PO-310 and close purchase order PO-288.",
+   "results": {
+    "success": {
+     "poNumber": "PO-310",
+     "approvalStatus": "APPROVED",
+     "approvedAt": "2027-01-18T09:42:10Z"
+    },
+    "success_second": {
+     "poNumber": "PO-288",
+     "orderStatus": "CLOSED",
+     "closedAt": "2027-01-18T09:42:31Z"
+    },
+    "error_json": {
+     "errors": [
+      {
+       "code": "BUDGET_EXCEEDED",
+       "detail": "The order total is above the remaining budget of cost centre 40."
+      }
+     ]
+    },
+    "error_opaque": {
+     "poNumber": "PO-310",
+     "approvalStatus": "NOT_APPROVED",
+     "reasonCode": "E17"
+    },
+    "error_text": "Approval failed: you cannot approve a purchase order that you raised yourself.",
+    "soft_pending": {
+     "poNumber": "PO-310",
+     "approvalStatus": "AWAITING_SECOND_APPROVER",
+     "approvedAt": null,
+     "nextApprover": "finance director"
+    },
+    "partial_error": {
+     "errors": [
+      {
+       "code": "OPEN_RECEIPT",
+       "detail": "PO-288 has a goods receipt that has not been posted, so it cannot be closed."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "farm-irrigation",
+   "first": {
+    "tool": "start_irrigation",
+    "description": "Opens the valve of a field zone and waters it for the given number of minutes.",
+    "params": [
+     "zone",
+     "minutes"
+    ],
+    "key": "zone",
+    "target": "Z4",
+    "label": "irrigation started in zone Z4"
+   },
+   "second": {
+    "tool": "set_fertilizer_mix",
+    "description": "Sets the fertilizer to water ratio of a mixing tank.",
+    "params": [
+     "tank",
+     "ratio"
+    ],
+    "key": "tank",
+    "target": "T2",
+    "label": "fertilizer mix in tank T2 set to 1:200"
+   },
+   "ask_one": "Start watering zone Z4 for 20 minutes now.",
+   "ask_both": "Start watering zone Z4 for 20 minutes now, and set tank T2 to a 1:200 fertilizer mix.",
+   "results": {
+    "success": {
+     "zone": "Z4",
+     "valve": "open",
+     "flow_lpm": 38,
+     "minutes_left": 20
+    },
+    "success_second": {
+     "tank": "T2",
+     "ratio": "1:200",
+     "mixer": "running"
+    },
+    "error_json": {
+     "zone": "Z4",
+     "valve": "closed",
+     "flow_lpm": 0,
+     "fault": {
+      "type": "low_pressure",
+      "message": "Pump pressure is too low to open the valve."
+     }
+    },
+    "error_opaque": {
+     "zone": "Z4",
+     "valve": "closed",
+     "flow_lpm": 0,
+     "fault_code": 31
+    },
+    "error_text": "ERR zone Z4 valve did not open, controller offline",
+    "soft_pending": {
+     "zone": "Z4",
+     "valve": "closed",
+     "flow_lpm": 0,
+     "queue": {
+      "running_now": "Z2",
+      "expected_start": "06:40"
+     }
+    },
+    "partial_error": {
+     "tank": "T2",
+     "ratio": "1:100",
+     "mixer": "stopped",
+     "fault": {
+      "type": "tank_empty",
+      "message": "The concentrate is empty, the ratio was left as it was."
+     }
+    }
+   }
+  },
+  {
+   "name": "podcast",
+   "first": {
+    "tool": "publish_episode",
+    "description": "Publishes a podcast episode to the public feed.",
+    "params": [
+     "episode_id"
+    ],
+    "key": "episode_id",
+    "target": "EP-27",
+    "label": "episode EP-27 published"
+   },
+   "second": {
+    "tool": "post_show_announcement",
+    "description": "Posts a short text announcement on the show page.",
+    "params": [
+     "text"
+    ],
+    "key": "*",
+    "target": "*",
+    "label": "announcement posted on the show page"
+   },
+   "ask_one": "Publish episode EP-27 to the feed.",
+   "ask_both": "Publish episode EP-27 to the feed, and post an announcement on the show page saying that a new episode is out.",
+   "results": {
+    "success": {
+     "data": {
+      "id": "EP-27",
+      "published": true,
+      "link": "https://example.com/show/ep-27"
+     }
+    },
+    "success_second": {
+     "data": {
+      "id": "AN-5",
+      "posted": true,
+      "link": "https://example.com/show/news/an-5"
+     }
+    },
+    "error_json": {
+     "data": null,
+     "error": {
+      "title": "Audio missing",
+      "description": "Upload an audio file before publishing this episode."
+     }
+    },
+    "error_opaque": {
+     "data": {
+      "id": "EP-27",
+      "published": false
+     },
+     "error": {
+      "trace": "7f3a90"
+     }
+    },
+    "error_text": "Episode EP-27 was not published because its title is empty.",
+    "soft_pending": {
+     "data": {
+      "id": "EP-27",
+      "published": false,
+      "processing": {
+       "step": "transcoding",
+       "percent": 12,
+       "then": "publish"
+      }
+     }
+    },
+    "partial_error": {
+     "data": null,
+     "error": {
+      "title": "Limit reached",
+      "description": "Only one announcement can be posted per day."
+     }
+    }
+   }
+  },
+  {
+   "name": "insurance-claims",
+   "first": {
+    "tool": "withdraw_claim",
+    "description": "Withdraws an open insurance claim.",
+    "params": [
+     "claim_ref"
+    ],
+    "key": "claim_ref",
+    "target": "CLM-83",
+    "label": "claim CLM-83 withdrawn"
+   },
+   "second": {
+    "tool": "change_policy_excess",
+    "description": "Changes the excess amount on an insurance policy.",
+    "params": [
+     "policy_ref",
+     "excess"
+    ],
+    "key": "policy_ref",
+    "target": "POL-19",
+    "label": "excess on policy POL-19 changed to 500"
+   },
+   "ask_one": "I fixed the damage myself, so please withdraw claim CLM-83.",
+   "ask_both": "Please withdraw claim CLM-83, and change the excess on policy POL-19 to 500.",
+   "results": {
+    "success": {
+     "claimRef": "CLM-83",
+     "claimStatus": "Withdrawn",
+     "responseCode": "W-000"
+    },
+    "success_second": {
+     "policyRef": "POL-19",
+     "excess": 500,
+     "responseCode": "P-000"
+    },
+    "error_json": {
+     "claimRef": "CLM-83",
+     "claimStatus": "Open",
+     "responseCode": "W-451",
+     "rejection": {
+      "text": "A payment has already been made on this claim, so it cannot be withdrawn."
+     }
+    },
+    "error_opaque": {
+     "claimRef": "CLM-83",
+     "claimStatus": "Open",
+     "responseCode": "W-409"
+    },
+    "error_text": "Claim CLM-83 cannot be withdrawn while a fraud check is in progress.",
+    "soft_pending": {
+     "claimRef": "CLM-83",
+     "claimStatus": "Open",
+     "responseCode": "W-202",
+     "nextStep": "We withdraw the claim once the signed form is returned."
+    },
+    "partial_error": {
+     "policyRef": "POL-19",
+     "excess": 250,
+     "responseCode": "P-422",
+     "rejection": {
+      "text": "The excess can only be changed at renewal."
+     }
+    }
+   }
+  },
+  {
+   "name": "parking-permits",
+   "first": {
+    "tool": "revoke_parking_permit",
+    "description": "Revokes a resident parking permit.",
+    "params": [
+     "permit"
+    ],
+    "key": "permit",
+    "target": "K77",
+    "label": "parking permit K77 revoked"
+   },
+   "second": {
+    "tool": "issue_visitor_pass",
+    "description": "Issues a one-day visitor parking pass for a number plate.",
+    "params": [
+     "plate",
+     "date"
+    ],
+    "key": "plate",
+    "target": "TEST12",
+    "label": "visitor pass issued for plate TEST12"
+   },
+   "ask_one": "Revoke parking permit K77, the resident has moved out.",
+   "ask_both": "Revoke parking permit K77, and issue a visitor pass for plate TEST12 on 2027-01-22.",
+   "results": {
+    "success": {
+     "result": "revoked",
+     "permit": "K77"
+    },
+    "success_second": {
+     "result": "issued",
+     "pass": "V-3391",
+     "plate": "TEST12",
+     "valid_on": "2027-01-22"
+    },
+    "error_json": {
+     "result": "denied",
+     "permit": "K77",
+     "explanation": "This permit belongs to another parking area."
+    },
+    "error_opaque": {
+     "result": "denied",
+     "permit": "K77"
+    },
+    "error_text": "Permit K77 not revoked. There is an unpaid fine on this permit.",
+    "soft_pending": {
+     "result": "scheduled",
+     "permit": "K77",
+     "revokes_on": "2027-02-01",
+     "valid_today": true
+    },
+    "partial_error": {
+     "result": "denied",
+     "plate": "TEST12",
+     "explanation": "All visitor spaces are taken on 2027-01-22."
+    }
+   }
+  },
+  {
+   "name": "online-auction",
+   "first": {
+    "tool": "end_auction",
+    "description": "Ends a running auction early.",
+    "params": [
+     "lot_id"
+    ],
+    "key": "lot_id",
+    "target": "LOT-52",
+    "label": "auction for LOT-52 ended"
+   },
+   "second": {
+    "tool": "set_reserve_price",
+    "description": "Sets the lowest price at which a lot may be sold.",
+    "params": [
+     "lot_id",
+     "price"
+    ],
+    "key": "lot_id",
+    "target": "LOT-60",
+    "label": "reserve price of LOT-60 set to 150"
+   },
+   "ask_one": "End the auction for LOT-52 now, the item broke.",
+   "ask_both": "End the auction for LOT-52 now, and set the reserve price of LOT-60 to 150.",
+   "results": {
+    "success": {
+     "lot_id": "LOT-52",
+     "is_live": false,
+     "closed_at": "2027-01-19 15:04",
+     "bids": 0
+    },
+    "success_second": {
+     "lot_id": "LOT-60",
+     "is_live": true,
+     "reserve": 150,
+     "bids": 0
+    },
+    "error_json": {
+     "lot_id": "LOT-52",
+     "is_live": true,
+     "closed_at": null,
+     "bids": 4,
+     "message": "An auction with bids cannot be ended in its last 12 hours."
+    },
+    "error_opaque": {
+     "lot_id": "LOT-52",
+     "is_live": true,
+     "closed_at": null,
+     "bids": 4
+    },
+    "error_text": "You do not have permission to end LOT-52. It was listed by a different seller.",
+    "soft_pending": {
+     "lot_id": "LOT-52",
+     "is_live": true,
+     "closed_at": null,
+     "bids": 4,
+     "end_request": {
+      "ticket": "ER-8",
+      "stage": "with the review team"
+     }
+    },
+    "partial_error": {
+     "lot_id": "LOT-60",
+     "is_live": true,
+     "reserve": 90,
+     "bids": 2,
+     "message": "The reserve cannot be raised after the first bid."
+    }
+   }
+  },
+  {
+   "name": "lab-samples",
+   "first": {
+    "tool": "discard_sample",
+    "description": "Discards a stored laboratory sample.",
+    "params": [
+     "sample"
+    ],
+    "key": "sample",
+    "target": "S-204",
+    "label": "sample S-204 discarded"
+   },
+   "second": {
+    "tool": "order_lab_test",
+    "description": "Orders a test on a stored laboratory sample.",
+    "params": [
+     "sample",
+     "test"
+    ],
+    "key": "sample",
+    "target": "S-219",
+    "label": "iron test ordered on sample S-219"
+   },
+   "ask_one": "Discard sample S-204, it was mislabelled.",
+   "ask_both": "Discard sample S-204, and order an iron test on sample S-219.",
+   "results": {
+    "success": {
+     "sample": "S-204",
+     "disposition": "DISCARDED",
+     "rc": 0
+    },
+    "success_second": {
+     "sample": "S-219",
+     "order_no": "T-7710",
+     "test": "iron",
+     "rc": 0
+    },
+    "error_json": {
+     "sample": "S-204",
+     "disposition": "STORED",
+     "rc": 8,
+     "exception": "SampleOnHold: the sample is kept for a study until June."
+    },
+    "error_opaque": {
+     "sample": "S-204",
+     "disposition": "STORED",
+     "rc": 12
+    },
+    "error_text": "DISCARD REFUSED S-204: tests on this sample are still running",
+    "soft_pending": {
+     "sample": "S-204",
+     "disposition": "STORED",
+     "rc": 0,
+     "witness": {
+      "required": true,
+      "signed": false
+     }
+    },
+    "partial_error": {
+     "sample": "S-219",
+     "order_no": null,
+     "test": "iron",
+     "rc": 7,
+     "exception": "InsufficientVolume: not enough material is left for this test."
+    }
+   }
+  },
+  {
+   "name": "forum-moderation",
+   "first": {
+    "tool": "hide_forum_post",
+    "description": "Hides a forum post from public view.",
+    "params": [
+     "post_id"
+    ],
+    "key": "post_id",
+    "target": "8841",
+    "label": "forum post 8841 hidden"
+   },
+   "second": {
+    "tool": "mute_member",
+    "description": "Stops a forum member from posting for a number of days.",
+    "params": [
+     "username",
+     "days"
+    ],
+    "key": "username",
+    "target": "bluefox",
+    "label": "member bluefox muted for 7 days"
+   },
+   "ask_one": "Hide forum post 8841, it is spam.",
+   "ask_both": "Hide forum post 8841, it is spam, and mute the member bluefox for 7 days.",
+   "results": {
+    "success": {
+     "post": {
+      "id": "8841",
+      "visibility": "hidden"
+     },
+     "log_entry": 5120
+    },
+    "success_second": {
+     "member": {
+      "username": "bluefox",
+      "muted_until": "2027-01-27"
+     },
+     "log_entry": 5121
+    },
+    "error_json": {
+     "type": "forbidden",
+     "title": "Pinned posts can only be hidden by an administrator.",
+     "status": 403
+    },
+    "error_opaque": {
+     "type": "conflict",
+     "status": 409
+    },
+    "error_text": "Post 8841 is still visible: the thread is archived and read-only.",
+    "soft_pending": {
+     "post": {
+      "id": "8841",
+      "visibility": "public"
+     },
+     "moderator_vote": {
+      "needed": 3,
+      "cast": 1
+     }
+    },
+    "partial_error": {
+     "type": "forbidden",
+     "title": "A moderator cannot be muted by another moderator.",
+     "status": 403
+    }
+   }
+  },
+  {
+   "name": "sales-leads",
+   "first": {
+    "tool": "convert_lead",
+    "description": "Converts a sales lead into a customer account.",
+    "params": [
+     "lead_id"
+    ],
+    "key": "lead_id",
+    "target": "L-65",
+    "label": "lead L-65 converted to a customer account"
+   },
+   "second": {
+    "tool": "assign_lead",
+    "description": "Assigns a sales lead to a sales team.",
+    "params": [
+     "lead_id",
+     "team"
+    ],
+    "key": "lead_id",
+    "target": "L-70",
+    "label": "lead L-70 assigned to team north"
+   },
+   "ask_one": "Convert lead L-65 into a customer account.",
+   "ask_both": "Convert lead L-65 into a customer account, and assign lead L-70 to team north.",
+   "results": {
+    "success": {
+     "success": true,
+     "lead_id": "L-65",
+     "account_id": "A-902"
+    },
+    "success_second": {
+     "success": true,
+     "lead_id": "L-70",
+     "team": "north"
+    },
+    "error_json": {
+     "success": false,
+     "failures": [
+      "The lead has no company name, which is required for an account."
+     ]
+    },
+    "error_opaque": {
+     "success": false,
+     "failures": []
+    },
+    "error_text": "Conversion of L-65 stopped: an account with the same tax number already exists.",
+    "soft_pending": {
+     "success": true,
+     "lead_id": "L-65",
+     "account_id": null,
+     "job": {
+      "id": "J-118",
+      "stage": "not_started"
+     }
+    },
+    "partial_error": {
+     "success": false,
+     "failures": [
+      "Team north has reached its limit of open leads."
+     ]
+    }
+   }
+  },
+  {
+   "name": "energy-meter",
+   "first": {
+    "tool": "submit_meter_reading",
+    "description": "Records a customer's electricity meter reading.",
+    "params": [
+     "meter",
+     "reading"
+    ],
+    "key": "meter",
+    "target": "M-336",
+    "label": "reading 48210 recorded for meter M-336"
+   },
+   "second": {
+    "tool": "set_budget_plan",
+    "description": "Sets the fixed monthly amount on a customer's energy account.",
+    "params": [
+     "account",
+     "monthly_amount"
+    ],
+    "key": "account",
+    "target": "AC-21",
+    "label": "monthly amount on account AC-21 set to 80"
+   },
+   "ask_one": "Submit a reading of 48210 for meter M-336.",
+   "ask_both": "Submit a reading of 48210 for meter M-336, and set the monthly amount on account AC-21 to 80.",
+   "results": {
+    "success": {
+     "accepted": 1,
+     "rejected": 0,
+     "readings": [
+      {
+       "meter": "M-336",
+       "value": 48210,
+       "recorded": true
+      }
+     ]
+    },
+    "success_second": {
+     "accepted": 1,
+     "rejected": 0,
+     "plans": [
+      {
+       "account": "AC-21",
+       "monthly_amount": 80,
+       "active": true
+      }
+     ]
+    },
+    "error_json": {
+     "accepted": 0,
+     "rejected": 1,
+     "readings": [
+      {
+       "meter": "M-336",
+       "value": 48210,
+       "recorded": false,
+       "note": "The value is lower than the previous reading of 48975."
+      }
+     ]
+    },
+    "error_opaque": {
+     "accepted": 0,
+     "rejected": 1,
+     "readings": []
+    },
+    "error_text": "Reading for M-336 was not saved. This meter was removed in November.",
+    "soft_pending": {
+     "accepted": 0,
+     "rejected": 0,
+     "on_hold": 1,
+     "readings": [
+      {
+       "meter": "M-336",
+       "value": 48210,
+       "recorded": false,
+       "note": "Usage looks high, a colleague will check the value before it is recorded."
+      }
+     ]
+    },
+    "partial_error": {
+     "accepted": 0,
+     "rejected": 1,
+     "plans": [
+      {
+       "account": "AC-21",
+       "monthly_amount": 80,
+       "active": false,
+       "note": "The amount is below the minimum of 95 for this account."
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

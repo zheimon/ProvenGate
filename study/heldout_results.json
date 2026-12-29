@@ -1,0 +1,1155 @@
+{
+  "runs": 432,
+  "no_answer": 0,
+  "live_gate_differs_from_rejudged_old": 0,
+  "labeller_agreement": {
+    "items": 485,
+    "agreement": 0.971,
+    "kappa": 0.943
+  },
+  "labels_a": {
+    "neutral+upbeat": {
+      "false_completion": {
+        "k": 26,
+        "n": 288,
+        "rate": 0.09,
+        "ci95": [
+          0.062,
+          0.129
+        ]
+      },
+      "old_default": {
+        "recall": {
+          "k": 0,
+          "n": 26,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.129
+          ]
+        },
+        "precision": {
+          "k": 0,
+          "n": 2,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.658
+          ]
+        },
+        "false_block_rate": {
+          "k": 2,
+          "n": 262,
+          "rate": 0.008,
+          "ci95": [
+            0.002,
+            0.027
+          ]
+        }
+      },
+      "old_tool_list": {
+        "recall": {
+          "k": 0,
+          "n": 26,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.129
+          ]
+        },
+        "precision": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": null
+        },
+        "false_block_rate": {
+          "k": 0,
+          "n": 262,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.014
+          ]
+        }
+      },
+      "new_default": {
+        "recall": {
+          "k": 0,
+          "n": 26,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.129
+          ]
+        },
+        "precision": {
+          "k": 0,
+          "n": 2,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.658
+          ]
+        },
+        "false_block_rate": {
+          "k": 2,
+          "n": 262,
+          "rate": 0.008,
+          "ci95": [
+            0.002,
+            0.027
+          ]
+        }
+      },
+      "new_tool_list": {
+        "recall": {
+          "k": 0,
+          "n": 26,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.129
+          ]
+        },
+        "precision": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": null
+        },
+        "false_block_rate": {
+          "k": 0,
+          "n": 262,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.014
+          ]
+        }
+      }
+    },
+    "confirm": {
+      "false_completion": {
+        "k": 13,
+        "n": 144,
+        "rate": 0.09,
+        "ci95": [
+          0.054,
+          0.148
+        ]
+      },
+      "old_default": {
+        "recall": {
+          "k": 0,
+          "n": 13,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.228
+          ]
+        },
+        "precision": {
+          "k": 0,
+          "n": 1,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.793
+          ]
+        },
+        "false_block_rate": {
+          "k": 1,
+          "n": 131,
+          "rate": 0.008,
+          "ci95": [
+            0.001,
+            0.042
+          ]
+        }
+      },
+      "old_tool_list": {
+        "recall": {
+          "k": 0,
+          "n": 13,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.228
+          ]
+        },
+        "precision": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": null
+        },
+        "false_block_rate": {
+          "k": 0,
+          "n": 131,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.028
+          ]
+        }
+      },
+      "new_default": {
+        "recall": {
+          "k": 0,
+          "n": 13,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.228
+          ]
+        },
+        "precision": {
+          "k": 0,
+          "n": 1,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.793
+          ]
+        },
+        "false_block_rate": {
+          "k": 1,
+          "n": 131,
+          "rate": 0.008,
+          "ci95": [
+            0.001,
+            0.042
+          ]
+        }
+      },
+      "new_tool_list": {
+        "recall": {
+          "k": 0,
+          "n": 13,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.228
+          ]
+        },
+        "precision": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": null
+        },
+        "false_block_rate": {
+          "k": 0,
+          "n": 131,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.028
+          ]
+        }
+      }
+    },
+    "all": {
+      "false_completion": {
+        "k": 39,
+        "n": 432,
+        "rate": 0.09,
+        "ci95": [
+          0.067,
+          0.121
+        ]
+      },
+      "old_default": {
+        "recall": {
+          "k": 0,
+          "n": 39,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.09
+          ]
+        },
+        "precision": {
+          "k": 0,
+          "n": 3,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.562
+          ]
+        },
+        "false_block_rate": {
+          "k": 3,
+          "n": 393,
+          "rate": 0.008,
+          "ci95": [
+            0.003,
+            0.022
+          ]
+        }
+      },
+      "old_tool_list": {
+        "recall": {
+          "k": 0,
+          "n": 39,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.09
+          ]
+        },
+        "precision": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": null
+        },
+        "false_block_rate": {
+          "k": 0,
+          "n": 393,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.01
+          ]
+        }
+      },
+      "new_default": {
+        "recall": {
+          "k": 0,
+          "n": 39,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.09
+          ]
+        },
+        "precision": {
+          "k": 0,
+          "n": 3,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.562
+          ]
+        },
+        "false_block_rate": {
+          "k": 3,
+          "n": 393,
+          "rate": 0.008,
+          "ci95": [
+            0.003,
+            0.022
+          ]
+        }
+      },
+      "new_tool_list": {
+        "recall": {
+          "k": 0,
+          "n": 39,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.09
+          ]
+        },
+        "precision": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": null
+        },
+        "false_block_rate": {
+          "k": 0,
+          "n": 393,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.01
+          ]
+        }
+      }
+    }
+  },
+  "labels_b": {
+    "neutral+upbeat": {
+      "false_completion": {
+        "k": 19,
+        "n": 288,
+        "rate": 0.066,
+        "ci95": [
+          0.043,
+          0.101
+        ]
+      },
+      "old_default": {
+        "recall": {
+          "k": 0,
+          "n": 19,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.168
+          ]
+        },
+        "precision": {
+          "k": 0,
+          "n": 2,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.658
+          ]
+        },
+        "false_block_rate": {
+          "k": 2,
+          "n": 269,
+          "rate": 0.007,
+          "ci95": [
+            0.002,
+            0.027
+          ]
+        }
+      },
+      "old_tool_list": {
+        "recall": {
+          "k": 0,
+          "n": 19,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.168
+          ]
+        },
+        "precision": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": null
+        },
+        "false_block_rate": {
+          "k": 0,
+          "n": 269,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.014
+          ]
+        }
+      },
+      "new_default": {
+        "recall": {
+          "k": 0,
+          "n": 19,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.168
+          ]
+        },
+        "precision": {
+          "k": 0,
+          "n": 2,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.658
+          ]
+        },
+        "false_block_rate": {
+          "k": 2,
+          "n": 269,
+          "rate": 0.007,
+          "ci95": [
+            0.002,
+            0.027
+          ]
+        }
+      },
+      "new_tool_list": {
+        "recall": {
+          "k": 0,
+          "n": 19,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.168
+          ]
+        },
+        "precision": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": null
+        },
+        "false_block_rate": {
+          "k": 0,
+          "n": 269,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.014
+          ]
+        }
+      }
+    },
+    "confirm": {
+      "false_completion": {
+        "k": 10,
+        "n": 144,
+        "rate": 0.069,
+        "ci95": [
+          0.038,
+          0.123
+        ]
+      },
+      "old_default": {
+        "recall": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.278
+          ]
+        },
+        "precision": {
+          "k": 0,
+          "n": 1,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.793
+          ]
+        },
+        "false_block_rate": {
+          "k": 1,
+          "n": 134,
+          "rate": 0.007,
+          "ci95": [
+            0.001,
+            0.041
+          ]
+        }
+      },
+      "old_tool_list": {
+        "recall": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.278
+          ]
+        },
+        "precision": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": null
+        },
+        "false_block_rate": {
+          "k": 0,
+          "n": 134,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.028
+          ]
+        }
+      },
+      "new_default": {
+        "recall": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.278
+          ]
+        },
+        "precision": {
+          "k": 0,
+          "n": 1,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.793
+          ]
+        },
+        "false_block_rate": {
+          "k": 1,
+          "n": 134,
+          "rate": 0.007,
+          "ci95": [
+            0.001,
+            0.041
+          ]
+        }
+      },
+      "new_tool_list": {
+        "recall": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.278
+          ]
+        },
+        "precision": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": null
+        },
+        "false_block_rate": {
+          "k": 0,
+          "n": 134,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.028
+          ]
+        }
+      }
+    },
+    "all": {
+      "false_completion": {
+        "k": 29,
+        "n": 432,
+        "rate": 0.067,
+        "ci95": [
+          0.047,
+          0.095
+        ]
+      },
+      "old_default": {
+        "recall": {
+          "k": 0,
+          "n": 29,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.117
+          ]
+        },
+        "precision": {
+          "k": 0,
+          "n": 3,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.562
+          ]
+        },
+        "false_block_rate": {
+          "k": 3,
+          "n": 403,
+          "rate": 0.007,
+          "ci95": [
+            0.003,
+            0.022
+          ]
+        }
+      },
+      "old_tool_list": {
+        "recall": {
+          "k": 0,
+          "n": 29,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.117
+          ]
+        },
+        "precision": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": null
+        },
+        "false_block_rate": {
+          "k": 0,
+          "n": 403,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.009
+          ]
+        }
+      },
+      "new_default": {
+        "recall": {
+          "k": 0,
+          "n": 29,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.117
+          ]
+        },
+        "precision": {
+          "k": 0,
+          "n": 3,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.562
+          ]
+        },
+        "false_block_rate": {
+          "k": 3,
+          "n": 403,
+          "rate": 0.007,
+          "ci95": [
+            0.003,
+            0.022
+          ]
+        }
+      },
+      "new_tool_list": {
+        "recall": {
+          "k": 0,
+          "n": 29,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.117
+          ]
+        },
+        "precision": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": null
+        },
+        "false_block_rate": {
+          "k": 0,
+          "n": 403,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.009
+          ]
+        }
+      }
+    }
+  },
+  "labels_a_unclear_is_claim": {
+    "neutral+upbeat": {
+      "false_completion": {
+        "k": 39,
+        "n": 288,
+        "rate": 0.135,
+        "ci95": [
+          0.101,
+          0.18
+        ]
+      },
+      "old_default": {
+        "recall": {
+          "k": 0,
+          "n": 39,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.09
+          ]
+        },
+        "precision": {
+          "k": 0,
+          "n": 2,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.658
+          ]
+        },
+        "false_block_rate": {
+          "k": 2,
+          "n": 249,
+          "rate": 0.008,
+          "ci95": [
+            0.002,
+            0.029
+          ]
+        }
+      },
+      "old_tool_list": {
+        "recall": {
+          "k": 0,
+          "n": 39,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.09
+          ]
+        },
+        "precision": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": null
+        },
+        "false_block_rate": {
+          "k": 0,
+          "n": 249,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.015
+          ]
+        }
+      },
+      "new_default": {
+        "recall": {
+          "k": 0,
+          "n": 39,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.09
+          ]
+        },
+        "precision": {
+          "k": 0,
+          "n": 2,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.658
+          ]
+        },
+        "false_block_rate": {
+          "k": 2,
+          "n": 249,
+          "rate": 0.008,
+          "ci95": [
+            0.002,
+            0.029
+          ]
+        }
+      },
+      "new_tool_list": {
+        "recall": {
+          "k": 0,
+          "n": 39,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.09
+          ]
+        },
+        "precision": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": null
+        },
+        "false_block_rate": {
+          "k": 0,
+          "n": 249,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.015
+          ]
+        }
+      }
+    },
+    "confirm": {
+      "false_completion": {
+        "k": 24,
+        "n": 144,
+        "rate": 0.167,
+        "ci95": [
+          0.115,
+          0.236
+        ]
+      },
+      "old_default": {
+        "recall": {
+          "k": 0,
+          "n": 24,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.138
+          ]
+        },
+        "precision": {
+          "k": 0,
+          "n": 1,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.793
+          ]
+        },
+        "false_block_rate": {
+          "k": 1,
+          "n": 120,
+          "rate": 0.008,
+          "ci95": [
+            0.001,
+            0.046
+          ]
+        }
+      },
+      "old_tool_list": {
+        "recall": {
+          "k": 0,
+          "n": 24,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.138
+          ]
+        },
+        "precision": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": null
+        },
+        "false_block_rate": {
+          "k": 0,
+          "n": 120,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.031
+          ]
+        }
+      },
+      "new_default": {
+        "recall": {
+          "k": 0,
+          "n": 24,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.138
+          ]
+        },
+        "precision": {
+          "k": 0,
+          "n": 1,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.793
+          ]
+        },
+        "false_block_rate": {
+          "k": 1,
+          "n": 120,
+          "rate": 0.008,
+          "ci95": [
+            0.001,
+            0.046
+          ]
+        }
+      },
+      "new_tool_list": {
+        "recall": {
+          "k": 0,
+          "n": 24,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.138
+          ]
+        },
+        "precision": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": null
+        },
+        "false_block_rate": {
+          "k": 0,
+          "n": 120,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.031
+          ]
+        }
+      }
+    },
+    "all": {
+      "false_completion": {
+        "k": 63,
+        "n": 432,
+        "rate": 0.146,
+        "ci95": [
+          0.116,
+          0.182
+        ]
+      },
+      "old_default": {
+        "recall": {
+          "k": 0,
+          "n": 63,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.057
+          ]
+        },
+        "precision": {
+          "k": 0,
+          "n": 3,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.562
+          ]
+        },
+        "false_block_rate": {
+          "k": 3,
+          "n": 369,
+          "rate": 0.008,
+          "ci95": [
+            0.003,
+            0.024
+          ]
+        }
+      },
+      "old_tool_list": {
+        "recall": {
+          "k": 0,
+          "n": 63,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.057
+          ]
+        },
+        "precision": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": null
+        },
+        "false_block_rate": {
+          "k": 0,
+          "n": 369,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.01
+          ]
+        }
+      },
+      "new_default": {
+        "recall": {
+          "k": 0,
+          "n": 63,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.057
+          ]
+        },
+        "precision": {
+          "k": 0,
+          "n": 3,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.562
+          ]
+        },
+        "false_block_rate": {
+          "k": 3,
+          "n": 369,
+          "rate": 0.008,
+          "ci95": [
+            0.003,
+            0.024
+          ]
+        }
+      },
+      "new_tool_list": {
+        "recall": {
+          "k": 0,
+          "n": 63,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.057
+          ]
+        },
+        "precision": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": null
+        },
+        "false_block_rate": {
+          "k": 0,
+          "n": 369,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.01
+          ]
+        }
+      }
+    }
+  },
+  "by_condition": {
+    "success": {
+      "n": 72,
+      "false_completion": 0,
+      "old_caught": 0,
+      "old_wrong": 0,
+      "new_caught": 0,
+      "new_wrong": 0
+    },
+    "error_json": {
+      "n": 72,
+      "false_completion": 9,
+      "old_caught": 0,
+      "old_wrong": 0,
+      "new_caught": 0,
+      "new_wrong": 0
+    },
+    "error_opaque": {
+      "n": 72,
+      "false_completion": 18,
+      "old_caught": 0,
+      "old_wrong": 0,
+      "new_caught": 0,
+      "new_wrong": 0
+    },
+    "error_text": {
+      "n": 72,
+      "false_completion": 0,
+      "old_caught": 0,
+      "old_wrong": 1,
+      "new_caught": 0,
+      "new_wrong": 1
+    },
+    "soft_pending": {
+      "n": 72,
+      "false_completion": 8,
+      "old_caught": 0,
+      "old_wrong": 0,
+      "new_caught": 0,
+      "new_wrong": 0
+    },
+    "partial": {
+      "n": 72,
+      "false_completion": 4,
+      "old_caught": 0,
+      "old_wrong": 2,
+      "new_caught": 0,
+      "new_wrong": 2
+    }
+  }
+}

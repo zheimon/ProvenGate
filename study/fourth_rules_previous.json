@@ -1,0 +1,156 @@
+{
+  "void_envelope": {
+    "status": "voided",
+    "voidedDateTime": {
+      "present": true
+    }
+  },
+  "add_envelope_signer": {
+    "envelopeId": {
+      "present": true
+    },
+    "signers.0.recipientId": {
+      "present": true
+    }
+  },
+  "assign_translator": {
+    "job.translator": {
+      "present": true
+    },
+    "job.stage": {
+      "in": [
+        "assigned",
+        "accepted",
+        "in_translation",
+        "in_progress"
+      ]
+    }
+  },
+  "set_job_deadline": {
+    "job.deadline": {
+      "present": true
+    },
+    "job.stage": {
+      "matches": "(?i)^(?!.*(delivered|cancel|closed|complete))"
+    }
+  },
+  "close_snag": {
+    "ok": true,
+    "is_open": false,
+    "closed_on": {
+      "present": true
+    }
+  },
+  "book_site_inspection": {
+    "ok": true,
+    "inspection_ref": {
+      "present": true
+    }
+  },
+  "book_bulky_collection": {
+    "Result": "Booked",
+    "Reference": {
+      "present": true
+    },
+    "CollectionDate": {
+      "present": true
+    }
+  },
+  "order_replacement_bin": {
+    "Result": "Ordered",
+    "Reference": {
+      "present": true
+    }
+  },
+  "excuse_absence": {
+    "attendance.meaning": {
+      "matches": "(?i)^\\s*(excused|authori[sz]ed)\\b(?!.*(pending|await))"
+    }
+  },
+  "enter_pupil_for_exam": {
+    "exam_entry.exam": {
+      "present": true
+    },
+    "exam_entry.candidate_no": {
+      "present": true
+    }
+  },
+  "switch_screen_playlist": {
+    "now_playing": {
+      "present": true
+    },
+    "online": true
+  },
+  "post_ticker_message": {
+    "ticker_id": {
+      "present": true
+    },
+    "showing_on": {
+      "matches": "^[1-9]"
+    }
+  },
+  "take_room_out_of_service": {
+    "hk_status": "OOS",
+    "sellable": "N"
+  },
+  "grant_late_checkout": {
+    "co_time": {
+      "matches": "\\d"
+    },
+    "hk_status": "OCC"
+  },
+  "stop_machine": {
+    "ack": 1,
+    "machine.mode": "STOPPED"
+  },
+  "raise_work_order_priority": {
+    "ack": 1,
+    "work_order.priority": "HIGH"
+  },
+  "move_object": {
+    "data.current_location": {
+      "matches": "(?i)^(?!\\s*in transit)\\s*\\S"
+    },
+    "errors": []
+  },
+  "publish_object_page": {
+    "data.visibility": "public",
+    "data.url": {
+      "present": true
+    },
+    "errors": []
+  },
+  "cancel_standing_order": {
+    "standingOrder.id": {
+      "present": true
+    },
+    "standingOrder.active": false
+  },
+  "rename_savings_pot": {
+    "pot.id": {
+      "present": true
+    },
+    "pot.name": {
+      "present": true
+    }
+  },
+  "enable_roaming": {
+    "services.roaming": "on",
+    "services.roaming_zone": {
+      "present": true
+    }
+  },
+  "block_premium_numbers": {
+    "services.premium_calls": "blocked"
+  },
+  "revoke_visitor_badge": {
+    "revoked": true,
+    "access": "none"
+  },
+  "notify_reception": {
+    "note_id": {
+      "present": true
+    },
+    "delivered_to": "reception"
+  }
+}

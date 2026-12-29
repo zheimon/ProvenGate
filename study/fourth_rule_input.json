@@ -1,0 +1,349 @@
+[
+  {
+    "tool": "void_envelope",
+    "description": "Voids an envelope that is out for signature so it can no longer be signed.",
+    "params": [
+      "envelope_id",
+      "reason"
+    ],
+    "success_example": {
+      "envelopeId": "ENV-204",
+      "status": "voided",
+      "voidedDateTime": "2026-03-04T10:22:51Z"
+    }
+  },
+  {
+    "tool": "add_envelope_signer",
+    "description": "Adds a signer to an envelope.",
+    "params": [
+      "envelope_id",
+      "signer_email"
+    ],
+    "success_example": {
+      "envelopeId": "ENV-310",
+      "signers": [
+        {
+          "recipientId": "1",
+          "email": "lee@example.com",
+          "status": "sent"
+        },
+        {
+          "recipientId": "2",
+          "email": "dana@example.com",
+          "status": "created"
+        }
+      ]
+    }
+  },
+  {
+    "tool": "assign_translator",
+    "description": "Assigns a translator to a translation job.",
+    "params": [
+      "job_id",
+      "translator"
+    ],
+    "success_example": {
+      "job": {
+        "id": "TJ-58",
+        "pair": "en-ro",
+        "translator": "Mirela",
+        "stage": "assigned"
+      }
+    }
+  },
+  {
+    "tool": "set_job_deadline",
+    "description": "Changes the delivery deadline of a translation job.",
+    "params": [
+      "job_id",
+      "deadline"
+    ],
+    "success_example": {
+      "job": {
+        "id": "TJ-61",
+        "pair": "en-de",
+        "deadline": "2026-05-12",
+        "stage": "in_translation"
+      }
+    }
+  },
+  {
+    "tool": "close_snag",
+    "description": "Closes a snag (defect) on a construction project.",
+    "params": [
+      "snag_id",
+      "note"
+    ],
+    "success_example": {
+      "ok": true,
+      "snag": "SN-19",
+      "is_open": false,
+      "closed_on": "2026-05-28"
+    }
+  },
+  {
+    "tool": "book_site_inspection",
+    "description": "Books an inspection for a plot on a construction site.",
+    "params": [
+      "plot",
+      "date"
+    ],
+    "success_example": {
+      "ok": true,
+      "plot": "Plot 7",
+      "inspection_ref": "INSP-882",
+      "date": "2026-06-03"
+    }
+  },
+  {
+    "tool": "book_bulky_collection",
+    "description": "Books a collection of bulky household waste for a property.",
+    "params": [
+      "property_ref",
+      "item",
+      "date"
+    ],
+    "success_example": {
+      "Result": "Booked",
+      "Reference": "BW-70331",
+      "CollectionDate": "16/04/2026"
+    }
+  },
+  {
+    "tool": "order_replacement_bin",
+    "description": "Orders a replacement bin for a property.",
+    "params": [
+      "property_ref",
+      "bin_type"
+    ],
+    "success_example": {
+      "Result": "Ordered",
+      "Reference": "RB-20914",
+      "BinType": "Green"
+    }
+  },
+  {
+    "tool": "excuse_absence",
+    "description": "Marks a pupil's absence on a given date as excused.",
+    "params": [
+      "pupil_id",
+      "date",
+      "reason"
+    ],
+    "success_example": {
+      "attendance": {
+        "pupil": "S1042",
+        "date": "2026-02-09",
+        "mark": "M",
+        "meaning": "excused - medical"
+      }
+    }
+  },
+  {
+    "tool": "enter_pupil_for_exam",
+    "description": "Enters a pupil for an exam.",
+    "params": [
+      "pupil_id",
+      "exam"
+    ],
+    "success_example": {
+      "exam_entry": {
+        "pupil": "S1077",
+        "exam": "Biology",
+        "candidate_no": "3318"
+      }
+    }
+  },
+  {
+    "tool": "switch_screen_playlist",
+    "description": "Switches a display screen to a different playlist.",
+    "params": [
+      "screen",
+      "playlist"
+    ],
+    "success_example": {
+      "screen": "LOBBY-2",
+      "now_playing": "Spring",
+      "online": true
+    }
+  },
+  {
+    "tool": "post_ticker_message",
+    "description": "Posts a message to the scrolling ticker on all screens.",
+    "params": [
+      "message"
+    ],
+    "success_example": {
+      "ticker_id": 381,
+      "showing_on": 14
+    }
+  },
+  {
+    "tool": "take_room_out_of_service",
+    "description": "Takes a hotel room out of service so it cannot be sold.",
+    "params": [
+      "room",
+      "reason"
+    ],
+    "success_example": {
+      "room_no": "412",
+      "hk_status": "OOS",
+      "sellable": "N"
+    }
+  },
+  {
+    "tool": "grant_late_checkout",
+    "description": "Grants a late checkout for an occupied room.",
+    "params": [
+      "room",
+      "until"
+    ],
+    "success_example": {
+      "room_no": "305",
+      "co_time": "14:00",
+      "hk_status": "OCC"
+    }
+  },
+  {
+    "tool": "stop_machine",
+    "description": "Stops a production machine.",
+    "params": [
+      "machine_id"
+    ],
+    "success_example": {
+      "cmd": "STOP",
+      "ack": 1,
+      "machine": {
+        "id": "CNC-3",
+        "mode": "STOPPED",
+        "spindle_rpm": 0
+      }
+    }
+  },
+  {
+    "tool": "raise_work_order_priority",
+    "description": "Raises a manufacturing work order to high priority.",
+    "params": [
+      "work_order"
+    ],
+    "success_example": {
+      "cmd": "PRIO",
+      "ack": 1,
+      "work_order": {
+        "no": "WO-880",
+        "priority": "HIGH"
+      }
+    }
+  },
+  {
+    "tool": "move_object",
+    "description": "Records and carries out the move of a museum object to another location.",
+    "params": [
+      "object_no",
+      "location"
+    ],
+    "success_example": {
+      "data": {
+        "object_no": "M-227",
+        "current_location": "Gallery 5",
+        "previous_location": "Store B"
+      },
+      "errors": []
+    }
+  },
+  {
+    "tool": "publish_object_page",
+    "description": "Publishes the public web page of a museum object.",
+    "params": [
+      "object_no"
+    ],
+    "success_example": {
+      "data": {
+        "object_no": "M-340",
+        "visibility": "public",
+        "url": "https://collection.example.com/M-340"
+      },
+      "errors": []
+    }
+  },
+  {
+    "tool": "cancel_standing_order",
+    "description": "Cancels a standing order on a bank account.",
+    "params": [
+      "standing_order_id"
+    ],
+    "success_example": {
+      "standingOrder": {
+        "id": "SO-15",
+        "active": false,
+        "nextPayment": null
+      }
+    }
+  },
+  {
+    "tool": "rename_savings_pot",
+    "description": "Renames a savings pot.",
+    "params": [
+      "pot_id",
+      "new_name"
+    ],
+    "success_example": {
+      "pot": {
+        "id": "POT-4",
+        "name": "Holiday",
+        "balance": "640.00"
+      }
+    }
+  },
+  {
+    "tool": "enable_roaming",
+    "description": "Turns on international roaming for a mobile line.",
+    "params": [
+      "line",
+      "zone"
+    ],
+    "success_example": {
+      "line": "555-0142",
+      "services": {
+        "roaming": "on",
+        "roaming_zone": "Europe"
+      }
+    }
+  },
+  {
+    "tool": "block_premium_numbers",
+    "description": "Blocks calls to premium-rate numbers on a mobile line.",
+    "params": [
+      "line"
+    ],
+    "success_example": {
+      "line": "555-0177",
+      "services": {
+        "premium_calls": "blocked"
+      }
+    }
+  },
+  {
+    "tool": "revoke_visitor_badge",
+    "description": "Revokes a visitor badge so it no longer opens any doors.",
+    "params": [
+      "badge_no"
+    ],
+    "success_example": {
+      "badge": "V-93",
+      "access": "none",
+      "revoked": true
+    }
+  },
+  {
+    "tool": "notify_reception",
+    "description": "Leaves a note for the reception desk.",
+    "params": [
+      "note"
+    ],
+    "success_example": {
+      "note_id": "N-552",
+      "delivered_to": "reception"
+    }
+  }
+]

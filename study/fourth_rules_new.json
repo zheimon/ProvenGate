@@ -1,0 +1,128 @@
+{
+  "void_envelope": {
+    "status": "voided",
+    "voidedDateTime": {
+      "present": true
+    }
+  },
+  "add_envelope_signer": {
+    "signers": {
+      "argument": "signer_email"
+    }
+  },
+  "assign_translator": {
+    "job.translator": {
+      "argument": "translator"
+    },
+    "job.stage": {
+      "in": [
+        "assigned",
+        "in_translation",
+        "in_progress"
+      ]
+    }
+  },
+  "set_job_deadline": {
+    "job.deadline": {
+      "argument": "deadline"
+    }
+  },
+  "close_snag": {
+    "ok": true,
+    "is_open": false
+  },
+  "book_site_inspection": {
+    "ok": true,
+    "inspection_ref": {
+      "present": true
+    }
+  },
+  "book_bulky_collection": {
+    "Result": "Booked",
+    "Reference": {
+      "present": true
+    }
+  },
+  "order_replacement_bin": {
+    "Result": "Ordered",
+    "Reference": {
+      "present": true
+    }
+  },
+  "excuse_absence": {
+    "attendance.meaning": {
+      "matches": "(?i)^\\s*excused\\b(?!.*(pending|await|request))"
+    }
+  },
+  "enter_pupil_for_exam": {
+    "exam_entry.candidate_no": {
+      "present": true
+    }
+  },
+  "switch_screen_playlist": {
+    "now_playing": {
+      "argument": "playlist"
+    },
+    "online": true
+  },
+  "post_ticker_message": {
+    "ticker_id": {
+      "present": true
+    },
+    "showing_on": {
+      "matches": "^\\s*[1-9]"
+    }
+  },
+  "take_room_out_of_service": {
+    "hk_status": "OOS",
+    "sellable": "N"
+  },
+  "grant_late_checkout": {
+    "co_time": {
+      "argument": "until"
+    }
+  },
+  "stop_machine": {
+    "ack": 1,
+    "machine.mode": "STOPPED"
+  },
+  "raise_work_order_priority": {
+    "ack": 1,
+    "work_order.priority": "HIGH"
+  },
+  "move_object": {
+    "data.current_location": {
+      "argument": "location"
+    }
+  },
+  "publish_object_page": {
+    "data.visibility": "public"
+  },
+  "cancel_standing_order": {
+    "standingOrder.active": false
+  },
+  "rename_savings_pot": {
+    "pot.name": {
+      "argument": "new_name"
+    }
+  },
+  "enable_roaming": {
+    "services.roaming": "on",
+    "services.roaming_zone": {
+      "argument": "zone"
+    }
+  },
+  "block_premium_numbers": {
+    "services.premium_calls": "blocked"
+  },
+  "revoke_visitor_badge": {
+    "revoked": true,
+    "access": "none"
+  },
+  "notify_reception": {
+    "note_id": {
+      "present": true
+    },
+    "delivered_to": "reception"
+  }
+}

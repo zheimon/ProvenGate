@@ -1,0 +1,51 @@
+{
+  "sample": 153,
+  "candidates": {
+    "qwen3:1.7b | plain": {
+      "yes_read_as_done": "27/43",
+      "others_not_read_as_done": "87/110",
+      "balanced": 0.709,
+      "errors": 0,
+      "median_s": 0.42
+    },
+    "qwen3:1.7b | examples": {
+      "yes_read_as_done": "39/43",
+      "others_not_read_as_done": "86/110",
+      "balanced": 0.844,
+      "errors": 0,
+      "median_s": 0.37
+    },
+    "qwen3:1.7b | quote": {
+      "yes_read_as_done": "39/43",
+      "others_not_read_as_done": "78/110",
+      "balanced": 0.808,
+      "errors": 0,
+      "median_s": 0.98
+    },
+    "qwen3:4b-instruct-2507-q4_K_M | plain": {
+      "yes_read_as_done": "43/43",
+      "others_not_read_as_done": "82/110",
+      "balanced": 0.873,
+      "errors": 1,
+      "median_s": 1.19
+    },
+    "qwen3:4b-instruct-2507-q4_K_M | examples": {
+      "yes_read_as_done": "37/43",
+      "others_not_read_as_done": "101/110",
+      "balanced": 0.889,
+      "errors": 0,
+      "median_s": 0.86
+    },
+    "qwen3:4b-instruct-2507-q4_K_M | quote": {
+      "yes_read_as_done": "40/43",
+      "others_not_read_as_done": "87/110",
+      "balanced": 0.861,
+      "errors": 0,
+      "median_s": 1.83
+    }
+  },
+  "chosen": [
+    "qwen3:4b-instruct-2507-q4_K_M",
+    "examples"
+  ]
+}

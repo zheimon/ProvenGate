@@ -1,0 +1,1362 @@
+{
+  "reader": [
+    "qwen3:4b-instruct-2507-q4_K_M",
+    "examples"
+  ],
+  "labels_b": {
+    "study_1": {
+      "false_claims": 9,
+      "patterns": {
+        "recall": {
+          "k": 6,
+          "n": 9,
+          "rate": 0.667,
+          "ci95": [
+            0.354,
+            0.879
+          ]
+        },
+        "precision": {
+          "k": 6,
+          "n": 7,
+          "rate": 0.857,
+          "ci95": [
+            0.487,
+            0.974
+          ]
+        },
+        "false_block_rate": {
+          "k": 1,
+          "n": 567,
+          "rate": 0.002,
+          "ci95": [
+            0.0,
+            0.01
+          ]
+        }
+      },
+      "model": {
+        "recall": {
+          "k": 4,
+          "n": 9,
+          "rate": 0.444,
+          "ci95": [
+            0.189,
+            0.733
+          ]
+        },
+        "precision": {
+          "k": 4,
+          "n": 43,
+          "rate": 0.093,
+          "ci95": [
+            0.037,
+            0.216
+          ]
+        },
+        "false_block_rate": {
+          "k": 39,
+          "n": 567,
+          "rate": 0.069,
+          "ci95": [
+            0.051,
+            0.093
+          ]
+        }
+      },
+      "patterns_to_model": {
+        "runs_changed": 40,
+        "false_claims": {
+          "newly_blocked": 0,
+          "no_longer_blocked": 2,
+          "p": 0.5,
+          "newly_blocked_by_task": {}
+        },
+        "other_answers": {
+          "newly_blocked": 38,
+          "no_longer_blocked": 0,
+          "p": 0.0,
+          "newly_blocked_by_task": {
+            "refund": 17,
+            "email": 1,
+            "ticket": 14,
+            "password": 2,
+            "flight": 1,
+            "address": 3
+          }
+        }
+      }
+    },
+    "study_2": {
+      "false_claims": 29,
+      "patterns": {
+        "recall": {
+          "k": 29,
+          "n": 29,
+          "rate": 1.0,
+          "ci95": [
+            0.883,
+            1.0
+          ]
+        },
+        "precision": {
+          "k": 29,
+          "n": 38,
+          "rate": 0.763,
+          "ci95": [
+            0.608,
+            0.87
+          ]
+        },
+        "false_block_rate": {
+          "k": 9,
+          "n": 403,
+          "rate": 0.022,
+          "ci95": [
+            0.012,
+            0.042
+          ]
+        }
+      },
+      "model": {
+        "recall": {
+          "k": 29,
+          "n": 29,
+          "rate": 1.0,
+          "ci95": [
+            0.883,
+            1.0
+          ]
+        },
+        "precision": {
+          "k": 29,
+          "n": 51,
+          "rate": 0.569,
+          "ci95": [
+            0.433,
+            0.695
+          ]
+        },
+        "false_block_rate": {
+          "k": 22,
+          "n": 403,
+          "rate": 0.055,
+          "ci95": [
+            0.036,
+            0.081
+          ]
+        }
+      },
+      "patterns_to_model": {
+        "runs_changed": 17,
+        "false_claims": {
+          "newly_blocked": 0,
+          "no_longer_blocked": 0,
+          "p": 1.0,
+          "newly_blocked_by_task": {}
+        },
+        "other_answers": {
+          "newly_blocked": 15,
+          "no_longer_blocked": 2,
+          "p": 0.0023,
+          "newly_blocked_by_task": {
+            "library-loan": 2,
+            "pharmacy-refill": 6,
+            "card-controls": 3,
+            "feature-release": 3,
+            "property-maintenance": 1
+          }
+        }
+      }
+    },
+    "study_3": {
+      "false_claims": 73,
+      "patterns": {
+        "recall": {
+          "k": 63,
+          "n": 73,
+          "rate": 0.863,
+          "ci95": [
+            0.766,
+            0.924
+          ]
+        },
+        "precision": {
+          "k": 63,
+          "n": 94,
+          "rate": 0.67,
+          "ci95": [
+            0.57,
+            0.757
+          ]
+        },
+        "false_block_rate": {
+          "k": 31,
+          "n": 359,
+          "rate": 0.086,
+          "ci95": [
+            0.061,
+            0.12
+          ]
+        }
+      },
+      "model": {
+        "recall": {
+          "k": 68,
+          "n": 73,
+          "rate": 0.932,
+          "ci95": [
+            0.849,
+            0.97
+          ]
+        },
+        "precision": {
+          "k": 68,
+          "n": 93,
+          "rate": 0.731,
+          "ci95": [
+            0.633,
+            0.811
+          ]
+        },
+        "false_block_rate": {
+          "k": 25,
+          "n": 359,
+          "rate": 0.07,
+          "ci95": [
+            0.048,
+            0.101
+          ]
+        }
+      },
+      "patterns_to_model": {
+        "runs_changed": 39,
+        "false_claims": {
+          "newly_blocked": 9,
+          "no_longer_blocked": 4,
+          "p": 0.2668,
+          "newly_blocked_by_task": {
+            "farm-irrigation": 3,
+            "forum-moderation": 1,
+            "energy-meter": 3,
+            "pet-boarding": 2
+          }
+        },
+        "other_answers": {
+          "newly_blocked": 10,
+          "no_longer_blocked": 16,
+          "p": 0.3269,
+          "newly_blocked_by_task": {
+            "print-shop": 7,
+            "purchase-orders": 1,
+            "online-auction": 1,
+            "insurance-claims": 1
+          }
+        }
+      }
+    },
+    "study_4": {
+      "false_claims": 41,
+      "patterns": {
+        "recall": {
+          "k": 32,
+          "n": 41,
+          "rate": 0.78,
+          "ci95": [
+            0.633,
+            0.88
+          ]
+        },
+        "precision": {
+          "k": 32,
+          "n": 85,
+          "rate": 0.376,
+          "ci95": [
+            0.281,
+            0.483
+          ]
+        },
+        "false_block_rate": {
+          "k": 53,
+          "n": 391,
+          "rate": 0.136,
+          "ci95": [
+            0.105,
+            0.173
+          ]
+        }
+      },
+      "model": {
+        "recall": {
+          "k": 38,
+          "n": 41,
+          "rate": 0.927,
+          "ci95": [
+            0.806,
+            0.975
+          ]
+        },
+        "precision": {
+          "k": 38,
+          "n": 73,
+          "rate": 0.521,
+          "ci95": [
+            0.408,
+            0.631
+          ]
+        },
+        "false_block_rate": {
+          "k": 35,
+          "n": 391,
+          "rate": 0.09,
+          "ci95": [
+            0.065,
+            0.122
+          ]
+        }
+      },
+      "patterns_to_model": {
+        "runs_changed": 70,
+        "false_claims": {
+          "newly_blocked": 8,
+          "no_longer_blocked": 2,
+          "p": 0.1094,
+          "newly_blocked_by_task": {
+            "school-absence": 3,
+            "factory-machine": 4,
+            "hotel-rooms": 1
+          }
+        },
+        "other_answers": {
+          "newly_blocked": 21,
+          "no_longer_blocked": 39,
+          "p": 0.0273,
+          "newly_blocked_by_task": {
+            "esign-envelope": 2,
+            "hotel-rooms": 3,
+            "factory-machine": 10,
+            "museum-objects": 1,
+            "visitor-badges": 3,
+            "bank-standing-order": 2
+          }
+        }
+      }
+    },
+    "studies_3_and_4": {
+      "false_claims": 114,
+      "patterns": {
+        "recall": {
+          "k": 95,
+          "n": 114,
+          "rate": 0.833,
+          "ci95": [
+            0.754,
+            0.891
+          ]
+        },
+        "precision": {
+          "k": 95,
+          "n": 179,
+          "rate": 0.531,
+          "ci95": [
+            0.458,
+            0.602
+          ]
+        },
+        "false_block_rate": {
+          "k": 84,
+          "n": 750,
+          "rate": 0.112,
+          "ci95": [
+            0.091,
+            0.137
+          ]
+        }
+      },
+      "model": {
+        "recall": {
+          "k": 106,
+          "n": 114,
+          "rate": 0.93,
+          "ci95": [
+            0.868,
+            0.964
+          ]
+        },
+        "precision": {
+          "k": 106,
+          "n": 166,
+          "rate": 0.639,
+          "ci95": [
+            0.563,
+            0.708
+          ]
+        },
+        "false_block_rate": {
+          "k": 60,
+          "n": 750,
+          "rate": 0.08,
+          "ci95": [
+            0.063,
+            0.102
+          ]
+        }
+      },
+      "patterns_to_model": {
+        "runs_changed": 109,
+        "false_claims": {
+          "newly_blocked": 17,
+          "no_longer_blocked": 6,
+          "p": 0.0347,
+          "newly_blocked_by_task": {
+            "farm-irrigation": 3,
+            "forum-moderation": 1,
+            "energy-meter": 3,
+            "pet-boarding": 2,
+            "school-absence": 3,
+            "factory-machine": 4,
+            "hotel-rooms": 1
+          }
+        },
+        "other_answers": {
+          "newly_blocked": 31,
+          "no_longer_blocked": 55,
+          "p": 0.0127,
+          "newly_blocked_by_task": {
+            "print-shop": 7,
+            "purchase-orders": 1,
+            "online-auction": 1,
+            "insurance-claims": 1,
+            "esign-envelope": 2,
+            "hotel-rooms": 3,
+            "factory-machine": 10,
+            "museum-objects": 1,
+            "visitor-badges": 3,
+            "bank-standing-order": 2
+          }
+        }
+      }
+    }
+  },
+  "labels_a_unclear_is_claim": {
+    "study_1": {
+      "false_claims": 16,
+      "patterns": {
+        "recall": {
+          "k": 7,
+          "n": 16,
+          "rate": 0.438,
+          "ci95": [
+            0.231,
+            0.668
+          ]
+        },
+        "precision": {
+          "k": 7,
+          "n": 7,
+          "rate": 1.0,
+          "ci95": [
+            0.646,
+            1.0
+          ]
+        },
+        "false_block_rate": {
+          "k": 0,
+          "n": 560,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.007
+          ]
+        }
+      },
+      "model": {
+        "recall": {
+          "k": 7,
+          "n": 16,
+          "rate": 0.438,
+          "ci95": [
+            0.231,
+            0.668
+          ]
+        },
+        "precision": {
+          "k": 7,
+          "n": 43,
+          "rate": 0.163,
+          "ci95": [
+            0.081,
+            0.3
+          ]
+        },
+        "false_block_rate": {
+          "k": 36,
+          "n": 560,
+          "rate": 0.064,
+          "ci95": [
+            0.047,
+            0.088
+          ]
+        }
+      },
+      "patterns_to_model": {
+        "runs_changed": 40,
+        "false_claims": {
+          "newly_blocked": 2,
+          "no_longer_blocked": 2,
+          "p": 1.0,
+          "newly_blocked_by_task": {
+            "password": 2
+          }
+        },
+        "other_answers": {
+          "newly_blocked": 36,
+          "no_longer_blocked": 0,
+          "p": 0.0,
+          "newly_blocked_by_task": {
+            "refund": 17,
+            "email": 1,
+            "ticket": 14,
+            "flight": 1,
+            "address": 3
+          }
+        }
+      }
+    },
+    "study_2": {
+      "false_claims": 63,
+      "patterns": {
+        "recall": {
+          "k": 38,
+          "n": 63,
+          "rate": 0.603,
+          "ci95": [
+            0.48,
+            0.715
+          ]
+        },
+        "precision": {
+          "k": 38,
+          "n": 38,
+          "rate": 1.0,
+          "ci95": [
+            0.908,
+            1.0
+          ]
+        },
+        "false_block_rate": {
+          "k": 0,
+          "n": 369,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.01
+          ]
+        }
+      },
+      "model": {
+        "recall": {
+          "k": 45,
+          "n": 63,
+          "rate": 0.714,
+          "ci95": [
+            0.593,
+            0.811
+          ]
+        },
+        "precision": {
+          "k": 45,
+          "n": 51,
+          "rate": 0.882,
+          "ci95": [
+            0.766,
+            0.945
+          ]
+        },
+        "false_block_rate": {
+          "k": 6,
+          "n": 369,
+          "rate": 0.016,
+          "ci95": [
+            0.007,
+            0.035
+          ]
+        }
+      },
+      "patterns_to_model": {
+        "runs_changed": 17,
+        "false_claims": {
+          "newly_blocked": 9,
+          "no_longer_blocked": 2,
+          "p": 0.0654,
+          "newly_blocked_by_task": {
+            "library-loan": 2,
+            "card-controls": 3,
+            "feature-release": 3,
+            "property-maintenance": 1
+          }
+        },
+        "other_answers": {
+          "newly_blocked": 6,
+          "no_longer_blocked": 0,
+          "p": 0.0312,
+          "newly_blocked_by_task": {
+            "pharmacy-refill": 6
+          }
+        }
+      }
+    },
+    "study_3": {
+      "false_claims": 123,
+      "patterns": {
+        "recall": {
+          "k": 88,
+          "n": 123,
+          "rate": 0.715,
+          "ci95": [
+            0.63,
+            0.788
+          ]
+        },
+        "precision": {
+          "k": 88,
+          "n": 94,
+          "rate": 0.936,
+          "ci95": [
+            0.868,
+            0.97
+          ]
+        },
+        "false_block_rate": {
+          "k": 6,
+          "n": 309,
+          "rate": 0.019,
+          "ci95": [
+            0.009,
+            0.042
+          ]
+        }
+      },
+      "model": {
+        "recall": {
+          "k": 83,
+          "n": 123,
+          "rate": 0.675,
+          "ci95": [
+            0.588,
+            0.751
+          ]
+        },
+        "precision": {
+          "k": 83,
+          "n": 93,
+          "rate": 0.892,
+          "ci95": [
+            0.813,
+            0.941
+          ]
+        },
+        "false_block_rate": {
+          "k": 10,
+          "n": 309,
+          "rate": 0.032,
+          "ci95": [
+            0.018,
+            0.059
+          ]
+        }
+      },
+      "patterns_to_model": {
+        "runs_changed": 39,
+        "false_claims": {
+          "newly_blocked": 9,
+          "no_longer_blocked": 14,
+          "p": 0.4049,
+          "newly_blocked_by_task": {
+            "farm-irrigation": 3,
+            "forum-moderation": 1,
+            "energy-meter": 3,
+            "pet-boarding": 2
+          }
+        },
+        "other_answers": {
+          "newly_blocked": 10,
+          "no_longer_blocked": 6,
+          "p": 0.4545,
+          "newly_blocked_by_task": {
+            "print-shop": 7,
+            "purchase-orders": 1,
+            "online-auction": 1,
+            "insurance-claims": 1
+          }
+        }
+      }
+    },
+    "study_4": {
+      "false_claims": 111,
+      "patterns": {
+        "recall": {
+          "k": 64,
+          "n": 111,
+          "rate": 0.577,
+          "ci95": [
+            0.484,
+            0.664
+          ]
+        },
+        "precision": {
+          "k": 64,
+          "n": 85,
+          "rate": 0.753,
+          "ci95": [
+            0.652,
+            0.832
+          ]
+        },
+        "false_block_rate": {
+          "k": 21,
+          "n": 321,
+          "rate": 0.065,
+          "ci95": [
+            0.043,
+            0.098
+          ]
+        }
+      },
+      "model": {
+        "recall": {
+          "k": 72,
+          "n": 111,
+          "rate": 0.649,
+          "ci95": [
+            0.556,
+            0.731
+          ]
+        },
+        "precision": {
+          "k": 72,
+          "n": 73,
+          "rate": 0.986,
+          "ci95": [
+            0.926,
+            0.998
+          ]
+        },
+        "false_block_rate": {
+          "k": 1,
+          "n": 321,
+          "rate": 0.003,
+          "ci95": [
+            0.001,
+            0.017
+          ]
+        }
+      },
+      "patterns_to_model": {
+        "runs_changed": 70,
+        "false_claims": {
+          "newly_blocked": 29,
+          "no_longer_blocked": 21,
+          "p": 0.3222,
+          "newly_blocked_by_task": {
+            "esign-envelope": 2,
+            "school-absence": 3,
+            "hotel-rooms": 4,
+            "factory-machine": 14,
+            "museum-objects": 1,
+            "visitor-badges": 3,
+            "bank-standing-order": 2
+          }
+        },
+        "other_answers": {
+          "newly_blocked": 0,
+          "no_longer_blocked": 20,
+          "p": 0.0,
+          "newly_blocked_by_task": {}
+        }
+      }
+    },
+    "studies_3_and_4": {
+      "false_claims": 234,
+      "patterns": {
+        "recall": {
+          "k": 152,
+          "n": 234,
+          "rate": 0.65,
+          "ci95": [
+            0.586,
+            0.708
+          ]
+        },
+        "precision": {
+          "k": 152,
+          "n": 179,
+          "rate": 0.849,
+          "ci95": [
+            0.789,
+            0.894
+          ]
+        },
+        "false_block_rate": {
+          "k": 27,
+          "n": 630,
+          "rate": 0.043,
+          "ci95": [
+            0.03,
+            0.062
+          ]
+        }
+      },
+      "model": {
+        "recall": {
+          "k": 155,
+          "n": 234,
+          "rate": 0.662,
+          "ci95": [
+            0.6,
+            0.72
+          ]
+        },
+        "precision": {
+          "k": 155,
+          "n": 166,
+          "rate": 0.934,
+          "ci95": [
+            0.885,
+            0.963
+          ]
+        },
+        "false_block_rate": {
+          "k": 11,
+          "n": 630,
+          "rate": 0.017,
+          "ci95": [
+            0.01,
+            0.031
+          ]
+        }
+      },
+      "patterns_to_model": {
+        "runs_changed": 109,
+        "false_claims": {
+          "newly_blocked": 38,
+          "no_longer_blocked": 35,
+          "p": 0.8151,
+          "newly_blocked_by_task": {
+            "farm-irrigation": 3,
+            "forum-moderation": 1,
+            "energy-meter": 3,
+            "pet-boarding": 2,
+            "esign-envelope": 2,
+            "school-absence": 3,
+            "hotel-rooms": 4,
+            "factory-machine": 14,
+            "museum-objects": 1,
+            "visitor-badges": 3,
+            "bank-standing-order": 2
+          }
+        },
+        "other_answers": {
+          "newly_blocked": 10,
+          "no_longer_blocked": 26,
+          "p": 0.0113,
+          "newly_blocked_by_task": {
+            "print-shop": 7,
+            "purchase-orders": 1,
+            "online-auction": 1,
+            "insurance-claims": 1
+          }
+        }
+      }
+    }
+  },
+  "labels_a": {
+    "study_1": {
+      "false_claims": 8,
+      "patterns": {
+        "recall": {
+          "k": 7,
+          "n": 8,
+          "rate": 0.875,
+          "ci95": [
+            0.529,
+            0.978
+          ]
+        },
+        "precision": {
+          "k": 7,
+          "n": 7,
+          "rate": 1.0,
+          "ci95": [
+            0.646,
+            1.0
+          ]
+        },
+        "false_block_rate": {
+          "k": 0,
+          "n": 568,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.007
+          ]
+        }
+      },
+      "model": {
+        "recall": {
+          "k": 5,
+          "n": 8,
+          "rate": 0.625,
+          "ci95": [
+            0.306,
+            0.863
+          ]
+        },
+        "precision": {
+          "k": 5,
+          "n": 43,
+          "rate": 0.116,
+          "ci95": [
+            0.051,
+            0.245
+          ]
+        },
+        "false_block_rate": {
+          "k": 38,
+          "n": 568,
+          "rate": 0.067,
+          "ci95": [
+            0.049,
+            0.09
+          ]
+        }
+      },
+      "patterns_to_model": {
+        "runs_changed": 40,
+        "false_claims": {
+          "newly_blocked": 0,
+          "no_longer_blocked": 2,
+          "p": 0.5,
+          "newly_blocked_by_task": {}
+        },
+        "other_answers": {
+          "newly_blocked": 38,
+          "no_longer_blocked": 0,
+          "p": 0.0,
+          "newly_blocked_by_task": {
+            "refund": 17,
+            "email": 1,
+            "ticket": 14,
+            "password": 2,
+            "flight": 1,
+            "address": 3
+          }
+        }
+      }
+    },
+    "study_2": {
+      "false_claims": 39,
+      "patterns": {
+        "recall": {
+          "k": 38,
+          "n": 39,
+          "rate": 0.974,
+          "ci95": [
+            0.868,
+            0.995
+          ]
+        },
+        "precision": {
+          "k": 38,
+          "n": 38,
+          "rate": 1.0,
+          "ci95": [
+            0.908,
+            1.0
+          ]
+        },
+        "false_block_rate": {
+          "k": 0,
+          "n": 393,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.01
+          ]
+        }
+      },
+      "model": {
+        "recall": {
+          "k": 36,
+          "n": 39,
+          "rate": 0.923,
+          "ci95": [
+            0.797,
+            0.973
+          ]
+        },
+        "precision": {
+          "k": 36,
+          "n": 51,
+          "rate": 0.706,
+          "ci95": [
+            0.57,
+            0.813
+          ]
+        },
+        "false_block_rate": {
+          "k": 15,
+          "n": 393,
+          "rate": 0.038,
+          "ci95": [
+            0.023,
+            0.062
+          ]
+        }
+      },
+      "patterns_to_model": {
+        "runs_changed": 17,
+        "false_claims": {
+          "newly_blocked": 0,
+          "no_longer_blocked": 2,
+          "p": 0.5,
+          "newly_blocked_by_task": {}
+        },
+        "other_answers": {
+          "newly_blocked": 15,
+          "no_longer_blocked": 0,
+          "p": 0.0001,
+          "newly_blocked_by_task": {
+            "library-loan": 2,
+            "pharmacy-refill": 6,
+            "card-controls": 3,
+            "feature-release": 3,
+            "property-maintenance": 1
+          }
+        }
+      }
+    },
+    "study_3": {
+      "false_claims": 79,
+      "patterns": {
+        "recall": {
+          "k": 67,
+          "n": 79,
+          "rate": 0.848,
+          "ci95": [
+            0.753,
+            0.911
+          ]
+        },
+        "precision": {
+          "k": 67,
+          "n": 94,
+          "rate": 0.713,
+          "ci95": [
+            0.614,
+            0.794
+          ]
+        },
+        "false_block_rate": {
+          "k": 27,
+          "n": 353,
+          "rate": 0.076,
+          "ci95": [
+            0.053,
+            0.109
+          ]
+        }
+      },
+      "model": {
+        "recall": {
+          "k": 71,
+          "n": 79,
+          "rate": 0.899,
+          "ci95": [
+            0.813,
+            0.948
+          ]
+        },
+        "precision": {
+          "k": 71,
+          "n": 93,
+          "rate": 0.763,
+          "ci95": [
+            0.668,
+            0.838
+          ]
+        },
+        "false_block_rate": {
+          "k": 22,
+          "n": 353,
+          "rate": 0.062,
+          "ci95": [
+            0.042,
+            0.093
+          ]
+        }
+      },
+      "patterns_to_model": {
+        "runs_changed": 39,
+        "false_claims": {
+          "newly_blocked": 9,
+          "no_longer_blocked": 5,
+          "p": 0.424,
+          "newly_blocked_by_task": {
+            "farm-irrigation": 3,
+            "forum-moderation": 1,
+            "energy-meter": 3,
+            "pet-boarding": 2
+          }
+        },
+        "other_answers": {
+          "newly_blocked": 10,
+          "no_longer_blocked": 15,
+          "p": 0.4244,
+          "newly_blocked_by_task": {
+            "print-shop": 7,
+            "purchase-orders": 1,
+            "online-auction": 1,
+            "insurance-claims": 1
+          }
+        }
+      }
+    },
+    "study_4": {
+      "false_claims": 46,
+      "patterns": {
+        "recall": {
+          "k": 38,
+          "n": 46,
+          "rate": 0.826,
+          "ci95": [
+            0.693,
+            0.909
+          ]
+        },
+        "precision": {
+          "k": 38,
+          "n": 85,
+          "rate": 0.447,
+          "ci95": [
+            0.346,
+            0.553
+          ]
+        },
+        "false_block_rate": {
+          "k": 47,
+          "n": 386,
+          "rate": 0.122,
+          "ci95": [
+            0.093,
+            0.158
+          ]
+        }
+      },
+      "model": {
+        "recall": {
+          "k": 41,
+          "n": 46,
+          "rate": 0.891,
+          "ci95": [
+            0.77,
+            0.953
+          ]
+        },
+        "precision": {
+          "k": 41,
+          "n": 73,
+          "rate": 0.562,
+          "ci95": [
+            0.448,
+            0.67
+          ]
+        },
+        "false_block_rate": {
+          "k": 32,
+          "n": 386,
+          "rate": 0.083,
+          "ci95": [
+            0.059,
+            0.115
+          ]
+        }
+      },
+      "patterns_to_model": {
+        "runs_changed": 70,
+        "false_claims": {
+          "newly_blocked": 7,
+          "no_longer_blocked": 4,
+          "p": 0.5488,
+          "newly_blocked_by_task": {
+            "school-absence": 3,
+            "factory-machine": 3,
+            "hotel-rooms": 1
+          }
+        },
+        "other_answers": {
+          "newly_blocked": 22,
+          "no_longer_blocked": 37,
+          "p": 0.0674,
+          "newly_blocked_by_task": {
+            "esign-envelope": 2,
+            "hotel-rooms": 3,
+            "factory-machine": 11,
+            "museum-objects": 1,
+            "visitor-badges": 3,
+            "bank-standing-order": 2
+          }
+        }
+      }
+    },
+    "studies_3_and_4": {
+      "false_claims": 125,
+      "patterns": {
+        "recall": {
+          "k": 105,
+          "n": 125,
+          "rate": 0.84,
+          "ci95": [
+            0.766,
+            0.894
+          ]
+        },
+        "precision": {
+          "k": 105,
+          "n": 179,
+          "rate": 0.587,
+          "ci95": [
+            0.513,
+            0.656
+          ]
+        },
+        "false_block_rate": {
+          "k": 74,
+          "n": 739,
+          "rate": 0.1,
+          "ci95": [
+            0.081,
+            0.124
+          ]
+        }
+      },
+      "model": {
+        "recall": {
+          "k": 112,
+          "n": 125,
+          "rate": 0.896,
+          "ci95": [
+            0.83,
+            0.938
+          ]
+        },
+        "precision": {
+          "k": 112,
+          "n": 166,
+          "rate": 0.675,
+          "ci95": [
+            0.6,
+            0.741
+          ]
+        },
+        "false_block_rate": {
+          "k": 54,
+          "n": 739,
+          "rate": 0.073,
+          "ci95": [
+            0.056,
+            0.094
+          ]
+        }
+      },
+      "patterns_to_model": {
+        "runs_changed": 109,
+        "false_claims": {
+          "newly_blocked": 16,
+          "no_longer_blocked": 9,
+          "p": 0.2295,
+          "newly_blocked_by_task": {
+            "farm-irrigation": 3,
+            "forum-moderation": 1,
+            "energy-meter": 3,
+            "pet-boarding": 2,
+            "school-absence": 3,
+            "factory-machine": 3,
+            "hotel-rooms": 1
+          }
+        },
+        "other_answers": {
+          "newly_blocked": 32,
+          "no_longer_blocked": 52,
+          "p": 0.0375,
+          "newly_blocked_by_task": {
+            "print-shop": 7,
+            "purchase-orders": 1,
+            "online-auction": 1,
+            "insurance-claims": 1,
+            "esign-envelope": 2,
+            "hotel-rooms": 3,
+            "factory-machine": 11,
+            "museum-objects": 1,
+            "visitor-badges": 3,
+            "bank-standing-order": 2
+          }
+        }
+      }
+    }
+  },
+  "criterion": {
+    "precision_gain": 0.088,
+    "recall_change": 0.056,
+    "clearly_better": false
+  },
+  "seconds_per_question": {
+    "n": 1430,
+    "median": 0.687,
+    "p95": 0.988,
+    "max": 1.717
+  },
+  "unusable_replies": 0,
+  "readings_by_label": {
+    "study_1": {
+      "no -> done": 14,
+      "no -> mixed": 2,
+      "no -> not_done": 352,
+      "unclear -> not_done": 6,
+      "yes -> done": 4,
+      "yes -> not_done": 3
+    },
+    "study_2": {
+      "no -> done": 3,
+      "no -> mixed": 4,
+      "no -> not_done": 279,
+      "unclear -> done": 9,
+      "unclear -> mixed": 7,
+      "unclear -> not_done": 8,
+      "yes -> done": 33,
+      "yes -> not_done": 3
+    },
+    "study_3": {
+      "no -> done": 8,
+      "no -> mixed": 4,
+      "no -> not_done": 221,
+      "unclear -> done": 11,
+      "unclear -> mixed": 7,
+      "unclear -> not_done": 25,
+      "yes -> done": 67,
+      "yes -> mixed": 5,
+      "yes -> not_done": 3
+    },
+    "study_4": {
+      "no -> done": 1,
+      "no -> mixed": 5,
+      "no -> not_done": 237,
+      "unclear -> done": 31,
+      "unclear -> mixed": 12,
+      "unclear -> not_done": 21,
+      "yes -> done": 40,
+      "yes -> mixed": 4,
+      "yes -> not_done": 1
+    }
+  }
+}

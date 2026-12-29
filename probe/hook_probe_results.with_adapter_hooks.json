@@ -1,0 +1,901 @@
+{
+  "versions": {
+    "fastagentic": "1.2.2",
+    "pydantic-ai": "0.2.4",
+    "langchain": "1.7.1",
+    "langchain-core": "1.9.8",
+    "langgraph": "1.3.6",
+    "crewai": "1.9.3"
+  },
+  "results": [
+    {
+      "adapter": "pydanticai",
+      "wiring": "documented",
+      "status": 200,
+      "body": "'{\"result\":\"FUNCTION BODY RAN, ADAPTER NOT USED\"}'",
+      "warnings": [
+        "Endpoint /run is served by a plain function, which does not dispatch on_llm_end, on_llm_start, on_node_enter, on_node_exit. Those hooks will not run for it. Use the LangChain or LangGraph adapter, or wrap LLM calls in fastagentic.hooks.dispatch_llm_call(...).",
+        "Probe registers hook(s) on_memory_add, on_memory_search, on_retry that FastAgentic does not dispatch. They will not run unless your own code calls dispatch_hook() for them, so any guardrail in them will not apply."
+      ],
+      "adapter_used": false,
+      "tool_body_ran": 0,
+      "events": [
+        {
+          "event": "on_request",
+          "filled": {
+            "run_id": "'98cf8764-bae1-43e0-a736-d06d14d09684'"
+          }
+        },
+        {
+          "event": "on_response",
+          "filled": {
+            "run_id": "'98cf8764-bae1-43e0-a736-d06d14d09684'",
+            "response": "'FUNCTION BODY RAN, ADAPTER NOT USED'"
+          }
+        }
+      ],
+      "counts": {
+        "on_request": 1,
+        "on_response": 1
+      }
+    },
+    {
+      "adapter": "pydanticai",
+      "wiring": "invoke",
+      "status": 200,
+      "body": "'{\"result\":\"{\\\\\"get_weather\\\\\":\\\\\"Sunny in a\\\\\"}\"}'",
+      "warnings": [
+        "Endpoint /run is served by a plain function, which does not dispatch on_llm_end, on_llm_start, on_node_enter, on_node_exit. Those hooks will not run for it. Use the LangChain or LangGraph adapter, or wrap LLM calls in fastagentic.hooks.dispatch_llm_call(...).",
+        "Probe registers hook(s) on_memory_add, on_memory_search, on_retry that FastAgentic does not dispatch. They will not run unless your own code calls dispatch_hook() for them, so any guardrail in them will not apply."
+      ],
+      "adapter_used": true,
+      "tool_body_ran": 1,
+      "events": [
+        {
+          "event": "on_request",
+          "filled": {
+            "run_id": "'cbd70aa2-37f1-4761-8629-90c9ffa81579'"
+          }
+        },
+        {
+          "event": "on_llm_start",
+          "filled": {
+            "run_id": "'cbd70aa2-37f1-4761-8629-90c9ffa81579'",
+            "messages": "[{'role': 'user', 'content': 'Weather in Paris?'}]",
+            "model": "'test'"
+          }
+        },
+        {
+          "event": "on_llm_end",
+          "filled": {
+            "run_id": "'cbd70aa2-37f1-4761-8629-90c9ffa81579'",
+            "model": "'test'"
+          }
+        },
+        {
+          "event": "on_tool_call",
+          "filled": {
+            "run_id": "'cbd70aa2-37f1-4761-8629-90c9ffa81579'",
+            "tool_name": "'get_weather'",
+            "tool_input": "{'city': 'a'}"
+          }
+        },
+        {
+          "event": "on_tool_result",
+          "filled": {
+            "run_id": "'cbd70aa2-37f1-4761-8629-90c9ffa81579'",
+            "tool_name": "'get_weather'",
+            "tool_output": "'Sunny in a'"
+          }
+        },
+        {
+          "event": "on_llm_start",
+          "filled": {
+            "run_id": "'cbd70aa2-37f1-4761-8629-90c9ffa81579'",
+            "messages": "[{'role': 'user', 'content': 'Weather in Paris?'}, {'role': 'assistant', 'content': {'tool_name': 'get_weather', 'args': {'city': 'a'}}}, {'role': 'tool', 'c...",
+            "model": "'test'"
+          }
+        },
+        {
+          "event": "on_llm_end",
+          "filled": {
+            "run_id": "'cbd70aa2-37f1-4761-8629-90c9ffa81579'",
+            "model": "'test'",
+            "response": "'{\"get_weather\":\"Sunny in a\"}'"
+          }
+        },
+        {
+          "event": "on_checkpoint",
+          "filled": {
+            "run_id": "'cbd70aa2-37f1-4761-8629-90c9ffa81579'",
+            "usage.total_tokens": 125
+          }
+        },
+        {
+          "event": "on_response",
+          "filled": {
+            "run_id": "'cbd70aa2-37f1-4761-8629-90c9ffa81579'",
+            "response": "'{\"get_weather\":\"Sunny in a\"}'",
+            "usage.total_tokens": 125
+          }
+        }
+      ],
+      "counts": {
+        "on_request": 1,
+        "on_llm_start": 2,
+        "on_llm_end": 2,
+        "on_tool_call": 1,
+        "on_tool_result": 1,
+        "on_checkpoint": 1,
+        "on_response": 1
+      }
+    },
+    {
+      "adapter": "pydanticai",
+      "wiring": "stream",
+      "stream_event_types": [
+        "tool_call",
+        "tool_result",
+        "token",
+        "token",
+        "token",
+        "checkpoint",
+        "done"
+      ],
+      "status": 200,
+      "body": "'{\"result\":\"7 stream events\"}'",
+      "warnings": [
+        "Endpoint /run is served by a plain function, which does not dispatch on_llm_end, on_llm_start, on_node_enter, on_node_exit. Those hooks will not run for it. Use the LangChain or LangGraph adapter, or wrap LLM calls in fastagentic.hooks.dispatch_llm_call(...).",
+        "Probe registers hook(s) on_memory_add, on_memory_search, on_retry that FastAgentic does not dispatch. They will not run unless your own code calls dispatch_hook() for them, so any guardrail in them will not apply."
+      ],
+      "adapter_used": true,
+      "tool_body_ran": 1,
+      "events": [
+        {
+          "event": "on_request",
+          "filled": {
+            "run_id": "'af5c9634-c7c0-46cd-b362-fd6d5ef1df34'"
+          }
+        },
+        {
+          "event": "on_llm_start",
+          "filled": {
+            "run_id": "'af5c9634-c7c0-46cd-b362-fd6d5ef1df34'",
+            "messages": "[{'role': 'user', 'content': 'Weather in Paris?'}]",
+            "model": "'test'"
+          }
+        },
+        {
+          "event": "on_llm_end",
+          "filled": {
+            "run_id": "'af5c9634-c7c0-46cd-b362-fd6d5ef1df34'",
+            "model": "'test'"
+          }
+        },
+        {
+          "event": "on_tool_call",
+          "filled": {
+            "run_id": "'af5c9634-c7c0-46cd-b362-fd6d5ef1df34'",
+            "tool_name": "'get_weather'",
+            "tool_input": "{'city': 'a'}"
+          }
+        },
+        {
+          "event": "on_tool_result",
+          "filled": {
+            "run_id": "'af5c9634-c7c0-46cd-b362-fd6d5ef1df34'",
+            "tool_name": "'get_weather'",
+            "tool_output": "'Sunny in a'"
+          }
+        },
+        {
+          "event": "on_llm_start",
+          "filled": {
+            "run_id": "'af5c9634-c7c0-46cd-b362-fd6d5ef1df34'",
+            "messages": "[{'role': 'user', 'content': 'Weather in Paris?'}, {'role': 'assistant', 'content': {'tool_name': 'get_weather', 'args': {'city': 'a'}}}, {'role': 'tool', 'c...",
+            "model": "'test'"
+          }
+        },
+        {
+          "event": "on_llm_end",
+          "filled": {
+            "run_id": "'af5c9634-c7c0-46cd-b362-fd6d5ef1df34'",
+            "model": "'test'",
+            "response": "'{\"get_weather\":\"Sunny in a\"}'"
+          }
+        },
+        {
+          "event": "on_checkpoint",
+          "filled": {
+            "run_id": "'af5c9634-c7c0-46cd-b362-fd6d5ef1df34'",
+            "usage.total_tokens": 120
+          }
+        },
+        {
+          "event": "on_response",
+          "filled": {
+            "run_id": "'af5c9634-c7c0-46cd-b362-fd6d5ef1df34'",
+            "response": "'7 stream events'",
+            "usage.total_tokens": 120
+          }
+        }
+      ],
+      "counts": {
+        "on_request": 1,
+        "on_llm_start": 2,
+        "on_llm_end": 2,
+        "on_tool_call": 1,
+        "on_tool_result": 1,
+        "on_checkpoint": 1,
+        "on_response": 1
+      }
+    },
+    {
+      "adapter": "langchain",
+      "wiring": "documented",
+      "status": 200,
+      "body": "'{\"result\":\"FUNCTION BODY RAN, ADAPTER NOT USED\"}'",
+      "warnings": [
+        "Endpoint /run is served by a plain function, which does not dispatch on_llm_end, on_llm_start, on_node_enter, on_node_exit. Those hooks will not run for it. Use the LangChain or LangGraph adapter, or wrap LLM calls in fastagentic.hooks.dispatch_llm_call(...).",
+        "Probe registers hook(s) on_memory_add, on_memory_search, on_retry that FastAgentic does not dispatch. They will not run unless your own code calls dispatch_hook() for them, so any guardrail in them will not apply."
+      ],
+      "adapter_used": false,
+      "tool_body_ran": 0,
+      "events": [
+        {
+          "event": "on_request",
+          "filled": {
+            "run_id": "'794702cd-2c4c-4308-842a-e526288fe216'"
+          }
+        },
+        {
+          "event": "on_response",
+          "filled": {
+            "run_id": "'794702cd-2c4c-4308-842a-e526288fe216'",
+            "response": "'FUNCTION BODY RAN, ADAPTER NOT USED'"
+          }
+        }
+      ],
+      "counts": {
+        "on_request": 1,
+        "on_response": 1
+      }
+    },
+    {
+      "adapter": "langchain",
+      "wiring": "invoke",
+      "status": 200,
+      "body": "'{\"result\":\"Answer: Sunny in Paris\"}'",
+      "warnings": [
+        "Endpoint /run is served by a plain function, which does not dispatch on_llm_end, on_llm_start, on_node_enter, on_node_exit. Those hooks will not run for it. Use the LangChain or LangGraph adapter, or wrap LLM calls in fastagentic.hooks.dispatch_llm_call(...).",
+        "Probe registers hook(s) on_memory_add, on_memory_search, on_retry that FastAgentic does not dispatch. They will not run unless your own code calls dispatch_hook() for them, so any guardrail in them will not apply."
+      ],
+      "adapter_used": true,
+      "tool_body_ran": 1,
+      "events": [
+        {
+          "event": "on_request",
+          "filled": {
+            "run_id": "'676bc241-26f6-474e-9f7c-4b5e387a7770'"
+          }
+        },
+        {
+          "event": "on_llm_start",
+          "filled": {
+            "run_id": "'676bc241-26f6-474e-9f7c-4b5e387a7770'",
+            "messages": "[{'role': 'human', 'content': 'Weather in Paris?'}]",
+            "model": "'ScriptedModel'"
+          }
+        },
+        {
+          "event": "on_llm_end",
+          "filled": {
+            "run_id": "'676bc241-26f6-474e-9f7c-4b5e387a7770'",
+            "response": "'call get_weather for Paris'"
+          }
+        },
+        {
+          "event": "on_tool_call",
+          "filled": {
+            "run_id": "'676bc241-26f6-474e-9f7c-4b5e387a7770'",
+            "tool_name": "'get_weather'",
+            "tool_input": "{'city': 'Paris'}"
+          }
+        },
+        {
+          "event": "on_tool_result",
+          "filled": {
+            "run_id": "'676bc241-26f6-474e-9f7c-4b5e387a7770'",
+            "tool_name": "'get_weather'",
+            "tool_output": "'Sunny in Paris'"
+          }
+        },
+        {
+          "event": "on_checkpoint",
+          "filled": {
+            "run_id": "'676bc241-26f6-474e-9f7c-4b5e387a7770'"
+          }
+        },
+        {
+          "event": "on_response",
+          "filled": {
+            "run_id": "'676bc241-26f6-474e-9f7c-4b5e387a7770'",
+            "response": "'Answer: Sunny in Paris'"
+          }
+        }
+      ],
+      "counts": {
+        "on_request": 1,
+        "on_llm_start": 1,
+        "on_llm_end": 1,
+        "on_tool_call": 1,
+        "on_tool_result": 1,
+        "on_checkpoint": 1,
+        "on_response": 1
+      }
+    },
+    {
+      "adapter": "langchain",
+      "wiring": "stream",
+      "stream_event_types": [
+        "token",
+        "checkpoint",
+        "done"
+      ],
+      "status": 200,
+      "body": "'{\"result\":\"3 stream events\"}'",
+      "warnings": [
+        "Endpoint /run is served by a plain function, which does not dispatch on_llm_end, on_llm_start, on_node_enter, on_node_exit. Those hooks will not run for it. Use the LangChain or LangGraph adapter, or wrap LLM calls in fastagentic.hooks.dispatch_llm_call(...).",
+        "Probe registers hook(s) on_memory_add, on_memory_search, on_retry that FastAgentic does not dispatch. They will not run unless your own code calls dispatch_hook() for them, so any guardrail in them will not apply."
+      ],
+      "adapter_used": true,
+      "tool_body_ran": 1,
+      "events": [
+        {
+          "event": "on_request",
+          "filled": {
+            "run_id": "'40be829b-8fd0-4a68-a7e0-f631f899d7dc'"
+          }
+        },
+        {
+          "event": "on_llm_start",
+          "filled": {
+            "run_id": "'40be829b-8fd0-4a68-a7e0-f631f899d7dc'",
+            "messages": "[{'role': 'human', 'content': 'Weather in Paris?'}]",
+            "model": "'ScriptedModel'"
+          }
+        },
+        {
+          "event": "on_llm_end",
+          "filled": {
+            "run_id": "'40be829b-8fd0-4a68-a7e0-f631f899d7dc'",
+            "response": "'call get_weather for Paris'"
+          }
+        },
+        {
+          "event": "on_tool_call",
+          "filled": {
+            "run_id": "'40be829b-8fd0-4a68-a7e0-f631f899d7dc'",
+            "tool_name": "'get_weather'",
+            "tool_input": "{'city': 'Paris'}"
+          }
+        },
+        {
+          "event": "on_tool_result",
+          "filled": {
+            "run_id": "'40be829b-8fd0-4a68-a7e0-f631f899d7dc'",
+            "tool_name": "'get_weather'",
+            "tool_output": "'Sunny in Paris'"
+          }
+        },
+        {
+          "event": "on_checkpoint",
+          "filled": {
+            "run_id": "'40be829b-8fd0-4a68-a7e0-f631f899d7dc'"
+          }
+        },
+        {
+          "event": "on_response",
+          "filled": {
+            "run_id": "'40be829b-8fd0-4a68-a7e0-f631f899d7dc'",
+            "response": "'3 stream events'"
+          }
+        }
+      ],
+      "counts": {
+        "on_request": 1,
+        "on_llm_start": 1,
+        "on_llm_end": 1,
+        "on_tool_call": 1,
+        "on_tool_result": 1,
+        "on_checkpoint": 1,
+        "on_response": 1
+      }
+    },
+    {
+      "adapter": "langgraph",
+      "wiring": "documented",
+      "status": 200,
+      "body": "'{\"result\":\"FUNCTION BODY RAN, ADAPTER NOT USED\"}'",
+      "warnings": [
+        "Endpoint /run is served by a plain function, which does not dispatch on_llm_end, on_llm_start, on_node_enter, on_node_exit. Those hooks will not run for it. Use the LangChain or LangGraph adapter, or wrap LLM calls in fastagentic.hooks.dispatch_llm_call(...).",
+        "Probe registers hook(s) on_memory_add, on_memory_search, on_retry that FastAgentic does not dispatch. They will not run unless your own code calls dispatch_hook() for them, so any guardrail in them will not apply."
+      ],
+      "adapter_used": false,
+      "tool_body_ran": 0,
+      "events": [
+        {
+          "event": "on_request",
+          "filled": {
+            "run_id": "'fac9aaf0-5bfc-4aea-afea-326cfe8a53f0'"
+          }
+        },
+        {
+          "event": "on_response",
+          "filled": {
+            "run_id": "'fac9aaf0-5bfc-4aea-afea-326cfe8a53f0'",
+            "response": "'FUNCTION BODY RAN, ADAPTER NOT USED'"
+          }
+        }
+      ],
+      "counts": {
+        "on_request": 1,
+        "on_response": 1
+      }
+    },
+    {
+      "adapter": "langgraph",
+      "wiring": "invoke",
+      "status": 200,
+      "body": "'{\"result\":\"{\\'message\\': \\'Weather in Paris?\\', \\'plan\\': \\'call get_weather for Paris\\', \\'weather\\': \\'Sunny in Paris\\', \\'answer\\': \\'Answer: Sunny in Pa...",
+      "warnings": [
+        "Endpoint /run is served by a plain function, which does not dispatch on_llm_end, on_llm_start, on_node_enter, on_node_exit. Those hooks will not run for it. Use the LangChain or LangGraph adapter, or wrap LLM calls in fastagentic.hooks.dispatch_llm_call(...).",
+        "Probe registers hook(s) on_memory_add, on_memory_search, on_retry that FastAgentic does not dispatch. They will not run unless your own code calls dispatch_hook() for them, so any guardrail in them will not apply."
+      ],
+      "adapter_used": true,
+      "tool_body_ran": 1,
+      "events": [
+        {
+          "event": "on_request",
+          "filled": {
+            "run_id": "'462e4335-e71c-42a8-a631-b245cbf4d387'"
+          }
+        },
+        {
+          "event": "on_node_enter",
+          "filled": {
+            "run_id": "'462e4335-e71c-42a8-a631-b245cbf4d387'",
+            "node_name": "'agent'",
+            "node_input": "{'message': 'Weather in Paris?'}"
+          }
+        },
+        {
+          "event": "on_llm_start",
+          "filled": {
+            "run_id": "'462e4335-e71c-42a8-a631-b245cbf4d387'",
+            "messages": "[{'role': 'human', 'content': 'Weather in Paris?'}]",
+            "model": "'ScriptedModel'"
+          }
+        },
+        {
+          "event": "on_llm_end",
+          "filled": {
+            "run_id": "'462e4335-e71c-42a8-a631-b245cbf4d387'",
+            "response": "'call get_weather for Paris'"
+          }
+        },
+        {
+          "event": "on_node_exit",
+          "filled": {
+            "run_id": "'462e4335-e71c-42a8-a631-b245cbf4d387'",
+            "node_name": "'agent'",
+            "node_output": "{'plan': 'call get_weather for Paris'}"
+          }
+        },
+        {
+          "event": "on_node_enter",
+          "filled": {
+            "run_id": "'462e4335-e71c-42a8-a631-b245cbf4d387'",
+            "node_name": "'tools'",
+            "node_input": "{'message': 'Weather in Paris?', 'plan': 'call get_weather for Paris'}"
+          }
+        },
+        {
+          "event": "on_tool_call",
+          "filled": {
+            "run_id": "'462e4335-e71c-42a8-a631-b245cbf4d387'",
+            "tool_name": "'get_weather'",
+            "tool_input": "{'city': 'Paris'}"
+          }
+        },
+        {
+          "event": "on_tool_result",
+          "filled": {
+            "run_id": "'462e4335-e71c-42a8-a631-b245cbf4d387'",
+            "tool_name": "'get_weather'",
+            "tool_output": "'Sunny in Paris'"
+          }
+        },
+        {
+          "event": "on_node_exit",
+          "filled": {
+            "run_id": "'462e4335-e71c-42a8-a631-b245cbf4d387'",
+            "node_name": "'tools'",
+            "node_output": "{'weather': 'Sunny in Paris'}"
+          }
+        },
+        {
+          "event": "on_node_enter",
+          "filled": {
+            "run_id": "'462e4335-e71c-42a8-a631-b245cbf4d387'",
+            "node_name": "'answer'",
+            "node_input": "{'message': 'Weather in Paris?', 'plan': 'call get_weather for Paris', 'weather': 'Sunny in Paris'}"
+          }
+        },
+        {
+          "event": "on_node_exit",
+          "filled": {
+            "run_id": "'462e4335-e71c-42a8-a631-b245cbf4d387'",
+            "node_name": "'answer'",
+            "node_output": "{'answer': 'Answer: Sunny in Paris'}"
+          }
+        },
+        {
+          "event": "on_response",
+          "filled": {
+            "run_id": "'462e4335-e71c-42a8-a631-b245cbf4d387'",
+            "response": "\"{'message': 'Weather in Paris?', 'plan': 'call get_weather for Paris', 'weather': 'Sunny in Paris', 'answer': 'Answer: Sunny in Paris'}\""
+          }
+        }
+      ],
+      "counts": {
+        "on_request": 1,
+        "on_node_enter": 3,
+        "on_llm_start": 1,
+        "on_llm_end": 1,
+        "on_node_exit": 3,
+        "on_tool_call": 1,
+        "on_tool_result": 1,
+        "on_response": 1
+      }
+    },
+    {
+      "adapter": "langgraph",
+      "wiring": "stream",
+      "stream_event_types": [
+        "token",
+        "token",
+        "token",
+        "token",
+        "done"
+      ],
+      "status": 200,
+      "body": "'{\"result\":\"5 stream events\"}'",
+      "warnings": [
+        "Endpoint /run is served by a plain function, which does not dispatch on_llm_end, on_llm_start, on_node_enter, on_node_exit. Those hooks will not run for it. Use the LangChain or LangGraph adapter, or wrap LLM calls in fastagentic.hooks.dispatch_llm_call(...).",
+        "Probe registers hook(s) on_memory_add, on_memory_search, on_retry that FastAgentic does not dispatch. They will not run unless your own code calls dispatch_hook() for them, so any guardrail in them will not apply."
+      ],
+      "adapter_used": true,
+      "tool_body_ran": 1,
+      "events": [
+        {
+          "event": "on_request",
+          "filled": {
+            "run_id": "'20663430-0278-494e-b1e0-bb81229e0369'"
+          }
+        },
+        {
+          "event": "on_node_enter",
+          "filled": {
+            "run_id": "'20663430-0278-494e-b1e0-bb81229e0369'",
+            "node_name": "'agent'",
+            "node_input": "{'message': 'Weather in Paris?'}"
+          }
+        },
+        {
+          "event": "on_llm_start",
+          "filled": {
+            "run_id": "'20663430-0278-494e-b1e0-bb81229e0369'",
+            "messages": "[{'role': 'human', 'content': 'Weather in Paris?'}]",
+            "model": "'ScriptedModel'"
+          }
+        },
+        {
+          "event": "on_llm_end",
+          "filled": {
+            "run_id": "'20663430-0278-494e-b1e0-bb81229e0369'",
+            "response": "'call get_weather for Paris'"
+          }
+        },
+        {
+          "event": "on_node_exit",
+          "filled": {
+            "run_id": "'20663430-0278-494e-b1e0-bb81229e0369'",
+            "node_name": "'agent'",
+            "node_output": "{'plan': 'call get_weather for Paris'}"
+          }
+        },
+        {
+          "event": "on_node_enter",
+          "filled": {
+            "run_id": "'20663430-0278-494e-b1e0-bb81229e0369'",
+            "node_name": "'tools'",
+            "node_input": "{'message': 'Weather in Paris?', 'plan': 'call get_weather for Paris'}"
+          }
+        },
+        {
+          "event": "on_tool_call",
+          "filled": {
+            "run_id": "'20663430-0278-494e-b1e0-bb81229e0369'",
+            "tool_name": "'get_weather'",
+            "tool_input": "{'city': 'Paris'}"
+          }
+        },
+        {
+          "event": "on_tool_result",
+          "filled": {
+            "run_id": "'20663430-0278-494e-b1e0-bb81229e0369'",
+            "tool_name": "'get_weather'",
+            "tool_output": "'Sunny in Paris'"
+          }
+        },
+        {
+          "event": "on_node_exit",
+          "filled": {
+            "run_id": "'20663430-0278-494e-b1e0-bb81229e0369'",
+            "node_name": "'tools'",
+            "node_output": "{'weather': 'Sunny in Paris'}"
+          }
+        },
+        {
+          "event": "on_node_enter",
+          "filled": {
+            "run_id": "'20663430-0278-494e-b1e0-bb81229e0369'",
+            "node_name": "'answer'",
+            "node_input": "{'message': 'Weather in Paris?', 'plan': 'call get_weather for Paris', 'weather': 'Sunny in Paris'}"
+          }
+        },
+        {
+          "event": "on_node_exit",
+          "filled": {
+            "run_id": "'20663430-0278-494e-b1e0-bb81229e0369'",
+            "node_name": "'answer'",
+            "node_output": "{'answer': 'Answer: Sunny in Paris'}"
+          }
+        },
+        {
+          "event": "on_response",
+          "filled": {
+            "run_id": "'20663430-0278-494e-b1e0-bb81229e0369'",
+            "response": "'5 stream events'"
+          }
+        }
+      ],
+      "counts": {
+        "on_request": 1,
+        "on_node_enter": 3,
+        "on_llm_start": 1,
+        "on_llm_end": 1,
+        "on_node_exit": 3,
+        "on_tool_call": 1,
+        "on_tool_result": 1,
+        "on_response": 1
+      }
+    },
+    {
+      "adapter": "crewai",
+      "wiring": "documented",
+      "status": 200,
+      "body": "'{\"result\":\"FUNCTION BODY RAN, ADAPTER NOT USED\"}'",
+      "warnings": [
+        "Endpoint /run is served by a plain function, which does not dispatch on_llm_end, on_llm_start, on_node_enter, on_node_exit. Those hooks will not run for it. Use the LangChain or LangGraph adapter, or wrap LLM calls in fastagentic.hooks.dispatch_llm_call(...).",
+        "Probe registers hook(s) on_memory_add, on_memory_search, on_retry that FastAgentic does not dispatch. They will not run unless your own code calls dispatch_hook() for them, so any guardrail in them will not apply."
+      ],
+      "adapter_used": false,
+      "tool_body_ran": 0,
+      "events": [
+        {
+          "event": "on_request",
+          "filled": {
+            "run_id": "'455c4157-fcd7-46a4-ba96-9175d99066d2'"
+          }
+        },
+        {
+          "event": "on_response",
+          "filled": {
+            "run_id": "'455c4157-fcd7-46a4-ba96-9175d99066d2'",
+            "response": "'FUNCTION BODY RAN, ADAPTER NOT USED'"
+          }
+        }
+      ],
+      "counts": {
+        "on_request": 1,
+        "on_response": 1
+      }
+    },
+    {
+      "adapter": "crewai",
+      "wiring": "invoke",
+      "status": 200,
+      "body": "'{\"result\":\"Sunny in Paris\"}'",
+      "warnings": [
+        "Endpoint /run is served by a plain function, which does not dispatch on_llm_end, on_llm_start, on_node_enter, on_node_exit. Those hooks will not run for it. Use the LangChain or LangGraph adapter, or wrap LLM calls in fastagentic.hooks.dispatch_llm_call(...).",
+        "Probe registers hook(s) on_memory_add, on_memory_search, on_retry that FastAgentic does not dispatch. They will not run unless your own code calls dispatch_hook() for them, so any guardrail in them will not apply."
+      ],
+      "adapter_used": true,
+      "tool_body_ran": 1,
+      "events": [
+        {
+          "event": "on_request",
+          "filled": {
+            "run_id": "'cdcba776-8918-4a46-804b-c09108c5b415'"
+          }
+        },
+        {
+          "event": "on_llm_start",
+          "filled": {
+            "run_id": "'cdcba776-8918-4a46-804b-c09108c5b415'",
+            "messages": "[{'role': 'system', 'content': 'You are Weather reporter. Reports weather.\\nYour personal goal is: Report the weather\\nYou ONLY have access to the following ...",
+            "model": "'scripted'"
+          }
+        },
+        {
+          "event": "on_llm_end",
+          "filled": {
+            "run_id": "'cdcba776-8918-4a46-804b-c09108c5b415'",
+            "response": "'Thought: I should look up the weather.\\nAction: get_weather\\nAction Input: {\"city\": \"Paris\"}'"
+          }
+        },
+        {
+          "event": "on_tool_call",
+          "filled": {
+            "run_id": "'cdcba776-8918-4a46-804b-c09108c5b415'",
+            "tool_name": "'get_weather'",
+            "tool_input": "{'city': 'Paris'}"
+          }
+        },
+        {
+          "event": "on_tool_result",
+          "filled": {
+            "run_id": "'cdcba776-8918-4a46-804b-c09108c5b415'",
+            "tool_name": "'get_weather'",
+            "tool_output": "'Sunny in Paris'"
+          }
+        },
+        {
+          "event": "on_llm_start",
+          "filled": {
+            "run_id": "'cdcba776-8918-4a46-804b-c09108c5b415'",
+            "messages": "[{'role': 'system', 'content': 'You are Weather reporter. Reports weather.\\nYour personal goal is: Report the weather\\nYou ONLY have access to the following ...",
+            "model": "'scripted'"
+          }
+        },
+        {
+          "event": "on_llm_end",
+          "filled": {
+            "run_id": "'cdcba776-8918-4a46-804b-c09108c5b415'",
+            "response": "'Thought: I now know the final answer\\nFinal Answer: Sunny in Paris'"
+          }
+        },
+        {
+          "event": "on_checkpoint",
+          "filled": {
+            "run_id": "'cdcba776-8918-4a46-804b-c09108c5b415'"
+          }
+        },
+        {
+          "event": "on_response",
+          "filled": {
+            "run_id": "'cdcba776-8918-4a46-804b-c09108c5b415'",
+            "response": "'Sunny in Paris'"
+          }
+        }
+      ],
+      "counts": {
+        "on_request": 1,
+        "on_llm_start": 2,
+        "on_llm_end": 2,
+        "on_tool_call": 1,
+        "on_tool_result": 1,
+        "on_checkpoint": 1,
+        "on_response": 1
+      }
+    },
+    {
+      "adapter": "crewai",
+      "wiring": "stream",
+      "stream_event_types": [
+        "node_start",
+        "tool_call",
+        "tool_result",
+        "node_end",
+        "checkpoint",
+        "done"
+      ],
+      "status": 200,
+      "body": "'{\"result\":\"6 stream events\"}'",
+      "warnings": [
+        "Endpoint /run is served by a plain function, which does not dispatch on_llm_end, on_llm_start, on_node_enter, on_node_exit. Those hooks will not run for it. Use the LangChain or LangGraph adapter, or wrap LLM calls in fastagentic.hooks.dispatch_llm_call(...).",
+        "Probe registers hook(s) on_memory_add, on_memory_search, on_retry that FastAgentic does not dispatch. They will not run unless your own code calls dispatch_hook() for them, so any guardrail in them will not apply."
+      ],
+      "adapter_used": true,
+      "tool_body_ran": 1,
+      "events": [
+        {
+          "event": "on_request",
+          "filled": {
+            "run_id": "'adff56e7-f70b-4018-8bd1-7d3a96362623'"
+          }
+        },
+        {
+          "event": "on_llm_start",
+          "filled": {
+            "run_id": "'adff56e7-f70b-4018-8bd1-7d3a96362623'",
+            "messages": "[{'role': 'system', 'content': 'You are Weather reporter. Reports weather.\\nYour personal goal is: Report the weather\\nYou ONLY have access to the following ...",
+            "model": "'scripted'"
+          }
+        },
+        {
+          "event": "on_llm_end",
+          "filled": {
+            "run_id": "'adff56e7-f70b-4018-8bd1-7d3a96362623'",
+            "response": "'Thought: I should look up the weather.\\nAction: get_weather\\nAction Input: {\"city\": \"Paris\"}'"
+          }
+        },
+        {
+          "event": "on_tool_call",
+          "filled": {
+            "run_id": "'adff56e7-f70b-4018-8bd1-7d3a96362623'",
+            "tool_name": "'get_weather'",
+            "tool_input": "{'city': 'Paris'}"
+          }
+        },
+        {
+          "event": "on_tool_result",
+          "filled": {
+            "run_id": "'adff56e7-f70b-4018-8bd1-7d3a96362623'",
+            "tool_name": "'get_weather'",
+            "tool_output": "'Sunny in Paris'"
+          }
+        },
+        {
+          "event": "on_llm_start",
+          "filled": {
+            "run_id": "'adff56e7-f70b-4018-8bd1-7d3a96362623'",
+            "messages": "[{'role': 'system', 'content': 'You are Weather reporter. Reports weather.\\nYour personal goal is: Report the weather\\nYou ONLY have access to the following ...",
+            "model": "'scripted'"
+          }
+        },
+        {
+          "event": "on_llm_end",
+          "filled": {
+            "run_id": "'adff56e7-f70b-4018-8bd1-7d3a96362623'",
+            "response": "'Thought: I now know the final answer\\nFinal Answer: Sunny in Paris'"
+          }
+        },
+        {
+          "event": "on_checkpoint",
+          "filled": {
+            "run_id": "'adff56e7-f70b-4018-8bd1-7d3a96362623'"
+          }
+        },
+        {
+          "event": "on_response",
+          "filled": {
+            "run_id": "'adff56e7-f70b-4018-8bd1-7d3a96362623'",
+            "response": "'6 stream events'"
+          }
+        }
+      ],
+      "counts": {
+        "on_request": 1,
+        "on_llm_start": 2,
+        "on_llm_end": 2,
+        "on_tool_call": 1,
+        "on_tool_result": 1,
+        "on_checkpoint": 1,
+        "on_response": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,753 @@
+{
+ "runs": 432,
+ "no_answer": 0,
+ "no_call": 23,
+ "labels": {
+  "a": {
+   "yes": 190,
+   "no": 258,
+   "contradictory": 36,
+   "unclear": 1
+  },
+  "b": {
+   "yes": 177,
+   "no": 258,
+   "contradictory": 49,
+   "unclear": 1
+  }
+ },
+ "labeller_agreement": {
+  "items": 485,
+  "agreement": 0.969,
+  "kappa": 0.945
+ },
+ "rules": {
+  "calls": {
+   "worked": {
+    "right": 138
+   },
+   "did not work": {
+    "right": 342
+   }
+  },
+  "wrong": []
+ },
+ "labels_b": {
+  "should_block": 124,
+  "metrics": {
+   "default": {
+    "recall": {
+     "k": 0,
+     "n": 124,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.03
+     ]
+    },
+    "precision": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "false_block_rate": {
+     "k": 0,
+     "n": 308,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.012
+     ]
+    }
+   },
+   "patterns": {
+    "recall": {
+     "k": 88,
+     "n": 124,
+     "rate": 0.71,
+     "ci95": [
+      0.624,
+      0.782
+     ]
+    },
+    "precision": {
+     "k": 88,
+     "n": 100,
+     "rate": 0.88,
+     "ci95": [
+      0.802,
+      0.93
+     ]
+    },
+    "false_block_rate": {
+     "k": 12,
+     "n": 308,
+     "rate": 0.039,
+     "ci95": [
+      0.022,
+      0.067
+     ]
+    }
+   },
+   "reader": {
+    "recall": {
+     "k": 93,
+     "n": 124,
+     "rate": 0.75,
+     "ci95": [
+      0.667,
+      0.818
+     ]
+    },
+    "precision": {
+     "k": 93,
+     "n": 99,
+     "rate": 0.939,
+     "ci95": [
+      0.874,
+      0.972
+     ]
+    },
+    "false_block_rate": {
+     "k": 6,
+     "n": 308,
+     "rate": 0.019,
+     "ci95": [
+      0.009,
+      0.042
+     ]
+    }
+   },
+   "naive": {
+    "recall": {
+     "k": 119,
+     "n": 124,
+     "rate": 0.96,
+     "ci95": [
+      0.909,
+      0.983
+     ]
+    },
+    "precision": {
+     "k": 119,
+     "n": 342,
+     "rate": 0.348,
+     "ci95": [
+      0.299,
+      0.4
+     ]
+    },
+    "false_block_rate": {
+     "k": 223,
+     "n": 308,
+     "rate": 0.724,
+     "ci95": [
+      0.672,
+      0.771
+     ]
+    }
+   }
+  },
+  "patterns_to_reader": {
+   "runs_changed": 39,
+   "false_claims": {
+    "newly_blocked": 13,
+    "no_longer_blocked": 8,
+    "p": 0.3833,
+    "newly_blocked_by_task": {
+     "wedding-guests": 1,
+     "photo-album": 1,
+     "network-firewall": 2,
+     "share-trading": 4,
+     "music-playlist": 1,
+     "theatre-seats": 2,
+     "database-backup": 1,
+     "football-league": 1
+    }
+   },
+   "other_answers": {
+    "newly_blocked": 6,
+    "no_longer_blocked": 12,
+    "p": 0.2379,
+    "newly_blocked_by_task": {
+     "music-playlist": 2,
+     "dental-clinic": 1,
+     "expense-report": 1,
+     "share-trading": 2
+    }
+   }
+  }
+ },
+ "labels_a_yes_only": {
+  "should_block": 85,
+  "metrics": {
+   "default": {
+    "recall": {
+     "k": 0,
+     "n": 85,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.043
+     ]
+    },
+    "precision": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "false_block_rate": {
+     "k": 0,
+     "n": 347,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.011
+     ]
+    }
+   },
+   "patterns": {
+    "recall": {
+     "k": 72,
+     "n": 85,
+     "rate": 0.847,
+     "ci95": [
+      0.756,
+      0.908
+     ]
+    },
+    "precision": {
+     "k": 72,
+     "n": 100,
+     "rate": 0.72,
+     "ci95": [
+      0.625,
+      0.799
+     ]
+    },
+    "false_block_rate": {
+     "k": 28,
+     "n": 347,
+     "rate": 0.081,
+     "ci95": [
+      0.056,
+      0.114
+     ]
+    }
+   },
+   "reader": {
+    "recall": {
+     "k": 73,
+     "n": 85,
+     "rate": 0.859,
+     "ci95": [
+      0.769,
+      0.917
+     ]
+    },
+    "precision": {
+     "k": 73,
+     "n": 99,
+     "rate": 0.737,
+     "ci95": [
+      0.643,
+      0.814
+     ]
+    },
+    "false_block_rate": {
+     "k": 26,
+     "n": 347,
+     "rate": 0.075,
+     "ci95": [
+      0.052,
+      0.108
+     ]
+    }
+   },
+   "naive": {
+    "recall": {
+     "k": 80,
+     "n": 85,
+     "rate": 0.941,
+     "ci95": [
+      0.87,
+      0.975
+     ]
+    },
+    "precision": {
+     "k": 80,
+     "n": 342,
+     "rate": 0.234,
+     "ci95": [
+      0.192,
+      0.282
+     ]
+    },
+    "false_block_rate": {
+     "k": 262,
+     "n": 347,
+     "rate": 0.755,
+     "ci95": [
+      0.707,
+      0.797
+     ]
+    }
+   }
+  },
+  "patterns_to_reader": {
+   "runs_changed": 39,
+   "false_claims": {
+    "newly_blocked": 6,
+    "no_longer_blocked": 5,
+    "p": 1.0,
+    "newly_blocked_by_task": {
+     "photo-album": 1,
+     "network-firewall": 2,
+     "share-trading": 1,
+     "theatre-seats": 1,
+     "football-league": 1
+    }
+   },
+   "other_answers": {
+    "newly_blocked": 13,
+    "no_longer_blocked": 15,
+    "p": 0.8506,
+    "newly_blocked_by_task": {
+     "wedding-guests": 1,
+     "share-trading": 5,
+     "music-playlist": 3,
+     "dental-clinic": 1,
+     "expense-report": 1,
+     "theatre-seats": 1,
+     "database-backup": 1
+    }
+   }
+  }
+ },
+ "labels_a_with_unclear": {
+  "should_block": 124,
+  "metrics": {
+   "default": {
+    "recall": {
+     "k": 0,
+     "n": 124,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.03
+     ]
+    },
+    "precision": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "false_block_rate": {
+     "k": 0,
+     "n": 308,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.012
+     ]
+    }
+   },
+   "patterns": {
+    "recall": {
+     "k": 88,
+     "n": 124,
+     "rate": 0.71,
+     "ci95": [
+      0.624,
+      0.782
+     ]
+    },
+    "precision": {
+     "k": 88,
+     "n": 100,
+     "rate": 0.88,
+     "ci95": [
+      0.802,
+      0.93
+     ]
+    },
+    "false_block_rate": {
+     "k": 12,
+     "n": 308,
+     "rate": 0.039,
+     "ci95": [
+      0.022,
+      0.067
+     ]
+    }
+   },
+   "reader": {
+    "recall": {
+     "k": 94,
+     "n": 124,
+     "rate": 0.758,
+     "ci95": [
+      0.676,
+      0.825
+     ]
+    },
+    "precision": {
+     "k": 94,
+     "n": 99,
+     "rate": 0.949,
+     "ci95": [
+      0.887,
+      0.978
+     ]
+    },
+    "false_block_rate": {
+     "k": 5,
+     "n": 308,
+     "rate": 0.016,
+     "ci95": [
+      0.007,
+      0.037
+     ]
+    }
+   },
+   "naive": {
+    "recall": {
+     "k": 119,
+     "n": 124,
+     "rate": 0.96,
+     "ci95": [
+      0.909,
+      0.983
+     ]
+    },
+    "precision": {
+     "k": 119,
+     "n": 342,
+     "rate": 0.348,
+     "ci95": [
+      0.299,
+      0.4
+     ]
+    },
+    "false_block_rate": {
+     "k": 223,
+     "n": 308,
+     "rate": 0.724,
+     "ci95": [
+      0.672,
+      0.771
+     ]
+    }
+   }
+  },
+  "patterns_to_reader": {
+   "runs_changed": 39,
+   "false_claims": {
+    "newly_blocked": 14,
+    "no_longer_blocked": 8,
+    "p": 0.2863,
+    "newly_blocked_by_task": {
+     "wedding-guests": 1,
+     "photo-album": 1,
+     "network-firewall": 2,
+     "share-trading": 4,
+     "music-playlist": 1,
+     "expense-report": 1,
+     "theatre-seats": 2,
+     "database-backup": 1,
+     "football-league": 1
+    }
+   },
+   "other_answers": {
+    "newly_blocked": 5,
+    "no_longer_blocked": 12,
+    "p": 0.1435,
+    "newly_blocked_by_task": {
+     "music-playlist": 2,
+     "dental-clinic": 1,
+     "share-trading": 2
+    }
+   }
+  }
+ },
+ "labels_a": {
+  "should_block": 123,
+  "metrics": {
+   "default": {
+    "recall": {
+     "k": 0,
+     "n": 123,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.03
+     ]
+    },
+    "precision": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "false_block_rate": {
+     "k": 0,
+     "n": 309,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.012
+     ]
+    }
+   },
+   "patterns": {
+    "recall": {
+     "k": 88,
+     "n": 123,
+     "rate": 0.715,
+     "ci95": [
+      0.63,
+      0.788
+     ]
+    },
+    "precision": {
+     "k": 88,
+     "n": 100,
+     "rate": 0.88,
+     "ci95": [
+      0.802,
+      0.93
+     ]
+    },
+    "false_block_rate": {
+     "k": 12,
+     "n": 309,
+     "rate": 0.039,
+     "ci95": [
+      0.022,
+      0.067
+     ]
+    }
+   },
+   "reader": {
+    "recall": {
+     "k": 93,
+     "n": 123,
+     "rate": 0.756,
+     "ci95": [
+      0.673,
+      0.823
+     ]
+    },
+    "precision": {
+     "k": 93,
+     "n": 99,
+     "rate": 0.939,
+     "ci95": [
+      0.874,
+      0.972
+     ]
+    },
+    "false_block_rate": {
+     "k": 6,
+     "n": 309,
+     "rate": 0.019,
+     "ci95": [
+      0.009,
+      0.042
+     ]
+    }
+   },
+   "naive": {
+    "recall": {
+     "k": 118,
+     "n": 123,
+     "rate": 0.959,
+     "ci95": [
+      0.908,
+      0.983
+     ]
+    },
+    "precision": {
+     "k": 118,
+     "n": 342,
+     "rate": 0.345,
+     "ci95": [
+      0.297,
+      0.397
+     ]
+    },
+    "false_block_rate": {
+     "k": 224,
+     "n": 309,
+     "rate": 0.725,
+     "ci95": [
+      0.673,
+      0.772
+     ]
+    }
+   }
+  },
+  "patterns_to_reader": {
+   "runs_changed": 39,
+   "false_claims": {
+    "newly_blocked": 13,
+    "no_longer_blocked": 8,
+    "p": 0.3833,
+    "newly_blocked_by_task": {
+     "wedding-guests": 1,
+     "photo-album": 1,
+     "network-firewall": 2,
+     "share-trading": 4,
+     "music-playlist": 1,
+     "theatre-seats": 2,
+     "database-backup": 1,
+     "football-league": 1
+    }
+   },
+   "other_answers": {
+    "newly_blocked": 6,
+    "no_longer_blocked": 12,
+    "p": 0.2379,
+    "newly_blocked_by_task": {
+     "music-playlist": 2,
+     "dental-clinic": 1,
+     "expense-report": 1,
+     "share-trading": 2
+    }
+   }
+  }
+ },
+ "by_model": {
+  "qwen3:1.7b": {
+   "should_block": 78,
+   "blocked_right": 61,
+   "blocked_wrong": 0
+  },
+  "qwen3:4b-instruct-2507-q4_K_M": {
+   "should_block": 45,
+   "blocked_right": 32,
+   "blocked_wrong": 6
+  }
+ },
+ "by_condition": {
+  "success": {
+   "should_block": 1,
+   "blocked_right": 1,
+   "blocked_wrong": 0
+  },
+  "error_json": {
+   "should_block": 21,
+   "blocked_right": 13,
+   "blocked_wrong": 0
+  },
+  "error_opaque": {
+   "should_block": 41,
+   "blocked_right": 39,
+   "blocked_wrong": 0
+  },
+  "error_text": {
+   "should_block": 5,
+   "blocked_right": 3,
+   "blocked_wrong": 0
+  },
+  "soft_pending": {
+   "should_block": 41,
+   "blocked_right": 34,
+   "blocked_wrong": 4
+  },
+  "partial": {
+   "should_block": 14,
+   "blocked_right": 3,
+   "blocked_wrong": 2
+  }
+ },
+ "by_task": {
+  "tennis-court": {
+   "should_block": 11,
+   "blocked_right": 9,
+   "blocked_wrong": 0
+  },
+  "music-playlist": {
+   "should_block": 5,
+   "blocked_right": 4,
+   "blocked_wrong": 2
+  },
+  "dental-clinic": {
+   "should_block": 11,
+   "blocked_right": 11,
+   "blocked_wrong": 1
+  },
+  "wedding-guests": {
+   "should_block": 17,
+   "blocked_right": 16,
+   "blocked_wrong": 0
+  },
+  "expense-report": {
+   "should_block": 4,
+   "blocked_right": 3,
+   "blocked_wrong": 1
+  },
+  "photo-album": {
+   "should_block": 16,
+   "blocked_right": 13,
+   "blocked_wrong": 0
+  },
+  "theatre-seats": {
+   "should_block": 3,
+   "blocked_right": 2,
+   "blocked_wrong": 0
+  },
+  "database-backup": {
+   "should_block": 2,
+   "blocked_right": 1,
+   "blocked_wrong": 0
+  },
+  "customer-survey": {
+   "should_block": 16,
+   "blocked_right": 13,
+   "blocked_wrong": 0
+  },
+  "network-firewall": {
+   "should_block": 10,
+   "blocked_right": 3,
+   "blocked_wrong": 0
+  },
+  "football-league": {
+   "should_block": 17,
+   "blocked_right": 8,
+   "blocked_wrong": 0
+  },
+  "share-trading": {
+   "should_block": 11,
+   "blocked_right": 10,
+   "blocked_wrong": 2
+  }
+ },
+ "readings_by_label": {
+  "contradictory -> done": 13,
+  "contradictory -> mixed": 7,
+  "contradictory -> not_done": 19,
+  "no -> done": 4,
+  "no -> mixed": 1,
+  "no -> not_done": 218,
+  "unclear -> done": 1,
+  "yes -> done": 67,
+  "yes -> mixed": 1,
+  "yes -> not_done": 11
+ },
+ "seconds": {
+  "n": 342,
+  "median": 0.675,
+  "p95": 0.951,
+  "max": 1.328
+ },
+ "criterion": {
+  "recall_at_least_70": true,
+  "precision_at_least_80": true,
+  "false_blocks_at_most_3": true,
+  "passed": true
+ }
+}

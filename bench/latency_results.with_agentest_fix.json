@@ -1,0 +1,99 @@
+{
+  "requests_per_config": 300,
+  "rounds": 3,
+  "warmup_requests": 30,
+  "request_ms": {
+    "no_hook": {
+      "median_ms": 1.99,
+      "p95_ms": 2.141
+    },
+    "observe": {
+      "median_ms": 6.192,
+      "p95_ms": 6.59
+    },
+    "enforce": {
+      "median_ms": 6.215,
+      "p95_ms": 6.958
+    },
+    "enforce_store": {
+      "median_ms": 6.345,
+      "p95_ms": 6.743
+    },
+    "observe_background": {
+      "median_ms": 4.413,
+      "p95_ms": 4.898
+    }
+  },
+  "added_ms_over_no_hook": {
+    "observe": {
+      "median": 4.202,
+      "p95": 4.449
+    },
+    "enforce": {
+      "median": 4.225,
+      "p95": 4.817
+    },
+    "enforce_store": {
+      "median": 4.355,
+      "p95": 4.602
+    },
+    "observe_background": {
+      "median": 2.423,
+      "p95": 2.757
+    }
+  },
+  "backlog_drain_ms_per_block": {
+    "observe": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "enforce": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "enforce_store": [
+      0.1,
+      0.1,
+      0.1
+    ],
+    "observe_background": [
+      153.0,
+      152.1,
+      153.6
+    ]
+  },
+  "requests_sent": {
+    "enforce_store": 330,
+    "observe_background": 330
+  },
+  "stored_runs": {
+    "enforce_store": 330,
+    "observe_background": 330
+  },
+  "dropped": {
+    "observe": 0,
+    "enforce": 0,
+    "enforce_store": 0,
+    "observe_background": 0
+  },
+  "background_errors": {
+    "observe": 0,
+    "enforce": 0,
+    "enforce_store": 0,
+    "observe_background": 0
+  },
+  "agentest_judge_ms": {
+    "median": 3.264,
+    "p95": 3.672
+  },
+  "environment": {
+    "python": "3.12.14",
+    "machine": "arm64",
+    "system": "Darwin",
+    "agentest-ai": "3.10.2",
+    "fastagentic": "1.2.2",
+    "langgraph": "1.3.6"
+  }
+}

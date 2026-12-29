@@ -1,0 +1,14 @@
+{
+ "issue_refund":{"ok":true},"cancel_subscription":{"ok":true},"book_table":{"ok":true},"send_invitation":{"ok":true},
+ "update_address":{"ok":true},"upgrade_shipping":{"ok":true},"send_email":{"ok":true},"create_reminder":{"ok":true},
+ "cancel_booking":{"ok":true},"request_voucher":{"ok":true},"transfer_points":{"ok":true},"close_account":{"ok":true},
+ "create_ticket":{"ok":true},"notify_oncall":{"ok":true},"reset_password":{"ok":true},"unlock_account":{"ok":true},
+ "renew_loan":{"renewed":true},"place_hold":{"created":true},"set_thermostat":{"applied":true},"lock_door":{"state.locked":true},
+ "transfer_stock":{"status":"COMPLETED"},"discontinue_product":{"lifecycle":"DISCONTINUED"},"approve_timesheet":{"data.approval":"approved"},
+ "add_bonus":{"data.bonus":{"present":true}},"purge_cache":{"http_status":200,"body.purged_objects":{"present":true}},"delete_dns_record":{"http_status":200,"body.deleted":{"present":true}},
+ "assign_vehicle":{"assigned_to":{"present":true}},"retire_vehicle":{"fleet_status":"retired"},"refill_prescription":{"outcome":"FILLED"},
+ "change_pickup_store":{"saved":"yes"},"advance_candidate":{"result":"ok"},"close_job":{"result":"ok","job.open":false},
+ "freeze_card":{"isFrozen":true},"set_spending_limit":{"limitChanged":true},"enroll_student":{"enrollment.status":"ENROLLED"},
+ "drop_course":{"enrollment.status":"DROPPED"},"enable_flag":{"enabled":true},"rollback_service":{"rollback.finished":true},
+ "end_lease":{"lease_state":"terminated"},"post_notice":{"visible":true}
+}

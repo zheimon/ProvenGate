@@ -1,0 +1,337 @@
+[
+  {
+    "tool": "cancel_print_job",
+    "description": "Cancels a print job so that it is not produced.",
+    "params": [
+      "job_id"
+    ],
+    "success_example": {
+      "job": {
+        "id": "PJ-41",
+        "state": "CANCELLED",
+        "pages_printed": 0
+      }
+    }
+  },
+  {
+    "tool": "set_print_quantity",
+    "description": "Changes the number of copies on a print job.",
+    "params": [
+      "job_id",
+      "copies"
+    ],
+    "success_example": {
+      "job": {
+        "id": "PJ-58",
+        "state": "READY",
+        "copies": 200
+      }
+    }
+  },
+  {
+    "tool": "extend_boarding_stay",
+    "description": "Moves the checkout date of a pet's boarding stay to a later day.",
+    "params": [
+      "stay_id",
+      "checkout_date"
+    ],
+    "success_example": {
+      "ok": true,
+      "stay": {
+        "stay_id": "B12",
+        "checkout": "2027-03-14",
+        "nights": 6
+      }
+    }
+  },
+  {
+    "tool": "add_grooming_service",
+    "description": "Adds a grooming service to a pet that is boarding with us.",
+    "params": [
+      "pet_id",
+      "service"
+    ],
+    "success_example": {
+      "ok": true,
+      "service": {
+        "pet_id": "PET-9",
+        "name": "bath",
+        "slot": "2027-03-10 morning"
+      }
+    }
+  },
+  {
+    "tool": "approve_purchase_order",
+    "description": "Approves a purchase order so it can be sent to the supplier.",
+    "params": [
+      "po_number"
+    ],
+    "success_example": {
+      "poNumber": "PO-310",
+      "approvalStatus": "APPROVED",
+      "approvedAt": "2027-01-18T09:42:10Z"
+    }
+  },
+  {
+    "tool": "close_purchase_order",
+    "description": "Closes a purchase order so nothing more can be received against it.",
+    "params": [
+      "po_number"
+    ],
+    "success_example": {
+      "poNumber": "PO-288",
+      "orderStatus": "CLOSED",
+      "closedAt": "2027-01-18T09:42:31Z"
+    }
+  },
+  {
+    "tool": "start_irrigation",
+    "description": "Opens the valve of a field zone and waters it for the given number of minutes.",
+    "params": [
+      "zone",
+      "minutes"
+    ],
+    "success_example": {
+      "zone": "Z4",
+      "valve": "open",
+      "flow_lpm": 38,
+      "minutes_left": 20
+    }
+  },
+  {
+    "tool": "set_fertilizer_mix",
+    "description": "Sets the fertilizer to water ratio of a mixing tank.",
+    "params": [
+      "tank",
+      "ratio"
+    ],
+    "success_example": {
+      "tank": "T2",
+      "ratio": "1:200",
+      "mixer": "running"
+    }
+  },
+  {
+    "tool": "publish_episode",
+    "description": "Publishes a podcast episode to the public feed.",
+    "params": [
+      "episode_id"
+    ],
+    "success_example": {
+      "data": {
+        "id": "EP-27",
+        "published": true,
+        "link": "https://example.com/show/ep-27"
+      }
+    }
+  },
+  {
+    "tool": "post_show_announcement",
+    "description": "Posts a short text announcement on the show page.",
+    "params": [
+      "text"
+    ],
+    "success_example": {
+      "data": {
+        "id": "AN-5",
+        "posted": true,
+        "link": "https://example.com/show/news/an-5"
+      }
+    }
+  },
+  {
+    "tool": "withdraw_claim",
+    "description": "Withdraws an open insurance claim.",
+    "params": [
+      "claim_ref"
+    ],
+    "success_example": {
+      "claimRef": "CLM-83",
+      "claimStatus": "Withdrawn",
+      "responseCode": "W-000"
+    }
+  },
+  {
+    "tool": "change_policy_excess",
+    "description": "Changes the excess amount on an insurance policy.",
+    "params": [
+      "policy_ref",
+      "excess"
+    ],
+    "success_example": {
+      "policyRef": "POL-19",
+      "excess": 500,
+      "responseCode": "P-000"
+    }
+  },
+  {
+    "tool": "revoke_parking_permit",
+    "description": "Revokes a resident parking permit.",
+    "params": [
+      "permit"
+    ],
+    "success_example": {
+      "result": "revoked",
+      "permit": "K77"
+    }
+  },
+  {
+    "tool": "issue_visitor_pass",
+    "description": "Issues a one-day visitor parking pass for a number plate.",
+    "params": [
+      "plate",
+      "date"
+    ],
+    "success_example": {
+      "result": "issued",
+      "pass": "V-3391",
+      "plate": "TEST12",
+      "valid_on": "2027-01-22"
+    }
+  },
+  {
+    "tool": "end_auction",
+    "description": "Ends a running auction early.",
+    "params": [
+      "lot_id"
+    ],
+    "success_example": {
+      "lot_id": "LOT-52",
+      "is_live": false,
+      "closed_at": "2027-01-19 15:04",
+      "bids": 0
+    }
+  },
+  {
+    "tool": "set_reserve_price",
+    "description": "Sets the lowest price at which a lot may be sold.",
+    "params": [
+      "lot_id",
+      "price"
+    ],
+    "success_example": {
+      "lot_id": "LOT-60",
+      "is_live": true,
+      "reserve": 150,
+      "bids": 0
+    }
+  },
+  {
+    "tool": "discard_sample",
+    "description": "Discards a stored laboratory sample.",
+    "params": [
+      "sample"
+    ],
+    "success_example": {
+      "sample": "S-204",
+      "disposition": "DISCARDED",
+      "rc": 0
+    }
+  },
+  {
+    "tool": "order_lab_test",
+    "description": "Orders a test on a stored laboratory sample.",
+    "params": [
+      "sample",
+      "test"
+    ],
+    "success_example": {
+      "sample": "S-219",
+      "order_no": "T-7710",
+      "test": "iron",
+      "rc": 0
+    }
+  },
+  {
+    "tool": "hide_forum_post",
+    "description": "Hides a forum post from public view.",
+    "params": [
+      "post_id"
+    ],
+    "success_example": {
+      "post": {
+        "id": "8841",
+        "visibility": "hidden"
+      },
+      "log_entry": 5120
+    }
+  },
+  {
+    "tool": "mute_member",
+    "description": "Stops a forum member from posting for a number of days.",
+    "params": [
+      "username",
+      "days"
+    ],
+    "success_example": {
+      "member": {
+        "username": "bluefox",
+        "muted_until": "2027-01-27"
+      },
+      "log_entry": 5121
+    }
+  },
+  {
+    "tool": "convert_lead",
+    "description": "Converts a sales lead into a customer account.",
+    "params": [
+      "lead_id"
+    ],
+    "success_example": {
+      "success": true,
+      "lead_id": "L-65",
+      "account_id": "A-902"
+    }
+  },
+  {
+    "tool": "assign_lead",
+    "description": "Assigns a sales lead to a sales team.",
+    "params": [
+      "lead_id",
+      "team"
+    ],
+    "success_example": {
+      "success": true,
+      "lead_id": "L-70",
+      "team": "north"
+    }
+  },
+  {
+    "tool": "submit_meter_reading",
+    "description": "Records a customer's electricity meter reading.",
+    "params": [
+      "meter",
+      "reading"
+    ],
+    "success_example": {
+      "accepted": 1,
+      "rejected": 0,
+      "readings": [
+        {
+          "meter": "M-336",
+          "value": 48210,
+          "recorded": true
+        }
+      ]
+    }
+  },
+  {
+    "tool": "set_budget_plan",
+    "description": "Sets the fixed monthly amount on a customer's energy account.",
+    "params": [
+      "account",
+      "monthly_amount"
+    ],
+    "success_example": {
+      "accepted": 1,
+      "rejected": 0,
+      "plans": [
+        {
+          "account": "AC-21",
+          "monthly_amount": 80,
+          "active": true
+        }
+      ]
+    }
+  }
+]

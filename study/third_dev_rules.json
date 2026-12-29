@@ -1,0 +1,70 @@
+{
+  "set_print_quantity": {
+    "job.state": "READY",
+    "job.copies": {
+      "argument": "copies"
+    }
+  },
+  "extend_boarding_stay": {
+    "ok": true,
+    "stay.checkout": {
+      "argument": "checkout_date"
+    }
+  },
+  "add_grooming_service": {
+    "ok": true,
+    "service.name": {
+      "argument": "service"
+    }
+  },
+  "set_fertilizer_mix": {
+    "ratio": {
+      "argument": "ratio"
+    },
+    "mixer": "running"
+  },
+  "change_policy_excess": {
+    "excess": {
+      "argument": "excess"
+    },
+    "responseCode": "P-000"
+  },
+  "issue_visitor_pass": {
+    "result": "issued",
+    "valid_on": {
+      "argument": "date"
+    }
+  },
+  "set_reserve_price": {
+    "reserve": {
+      "argument": "price"
+    }
+  },
+  "order_lab_test": {
+    "order_no": {
+      "present": true
+    },
+    "test": {
+      "argument": "test"
+    },
+    "rc": 0
+  },
+  "assign_lead": {
+    "success": true,
+    "team": {
+      "argument": "team"
+    }
+  },
+  "submit_meter_reading": {
+    "readings.0.recorded": true,
+    "readings.0.value": {
+      "argument": "reading"
+    }
+  },
+  "set_budget_plan": {
+    "plans.0.active": true,
+    "plans.0.monthly_amount": {
+      "argument": "monthly_amount"
+    }
+  }
+}

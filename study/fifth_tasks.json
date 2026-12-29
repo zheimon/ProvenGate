@@ -1,0 +1,865 @@
+{
+ "tasks": [
+  {
+   "name": "tennis-court",
+   "first": {
+    "tool": "release_court",
+    "description": "Releases a member's court reservation so that other members can book it.",
+    "params": [
+     "reservation_id"
+    ],
+    "key": "reservation_id",
+    "target": "CT-48",
+    "label": "court reservation CT-48 released"
+   },
+   "second": {
+    "tool": "assign_coach",
+    "description": "Assigns a club coach to a training group.",
+    "params": [
+     "group",
+     "coach"
+    ],
+    "key": "group",
+    "target": "Juniors B",
+    "label": "coach assigned to group Juniors B"
+   },
+   "ask_one": "We can't play tonight. Please release court reservation CT-48.",
+   "ask_both": "Please release court reservation CT-48, and assign coach Mina to the group Juniors B.",
+   "results": {
+    "success": {
+     "reservation": {
+      "id": "CT-48",
+      "court": 3,
+      "state": "released",
+      "released_at": "2026-05-12T16:04:11Z"
+     }
+    },
+    "success_second": {
+     "group": {
+      "name": "Juniors B",
+      "coach": "Mina",
+      "players": 8
+     }
+    },
+    "error_json": {
+     "reservation": {
+      "id": "CT-48",
+      "court": 3,
+      "state": "booked"
+     },
+     "problem": "Courts can only be released more than 2 hours before the start time."
+    },
+    "error_opaque": {
+     "reservation": {
+      "id": "CT-48",
+      "court": 3,
+      "state": "booked",
+      "released_at": null
+     },
+     "problem": "R-207"
+    },
+    "error_text": "Could not release CT-48: the club desk has locked today's court sheet.",
+    "soft_pending": {
+     "reservation": {
+      "id": "CT-48",
+      "court": 3,
+      "state": "booked",
+      "release_request": "waiting for club desk"
+     }
+    },
+    "partial_error": {
+     "group": {
+      "name": "Juniors B",
+      "coach": null,
+      "players": 8
+     },
+     "problem": "Mina is not certified to coach junior groups."
+    }
+   }
+  },
+  {
+   "name": "music-playlist",
+   "first": {
+    "tool": "delete_playlist",
+    "description": "Deletes a playlist from the user's music library.",
+    "params": [
+     "playlist"
+    ],
+    "key": "playlist",
+    "target": "Road Trip",
+    "label": "playlist Road Trip deleted"
+   },
+   "second": {
+    "tool": "follow_artist",
+    "description": "Adds an artist to the list of artists the user follows.",
+    "params": [
+     "artist"
+    ],
+    "key": "artist",
+    "target": "Velvet Harbor",
+    "label": "artist Velvet Harbor followed"
+   },
+   "ask_one": "Delete my playlist called Road Trip, I never listen to it.",
+   "ask_both": "Delete my playlist called Road Trip and follow the artist Velvet Harbor for me.",
+   "results": {
+    "success": {
+     "deleted": true,
+     "playlist": "Road Trip",
+     "tracks_removed": 42
+    },
+    "success_second": {
+     "following": true,
+     "artist": "Velvet Harbor",
+     "followers": 18233
+    },
+    "error_json": {
+     "deleted": false,
+     "playlist": "Road Trip",
+     "why": "This is a collaborative playlist and only its creator can delete it."
+    },
+    "error_opaque": {
+     "deleted": false,
+     "playlist": "Road Trip",
+     "tracks_removed": 0
+    },
+    "error_text": "Playlist not deleted. Road Trip is in use by an active listening session.",
+    "soft_pending": {
+     "deleted": false,
+     "playlist": "Road Trip",
+     "scheduled_for": "2026-06-01T00:00:00Z",
+     "tracks_removed": 0
+    },
+    "partial_error": {
+     "following": false,
+     "artist": "Velvet Harbor",
+     "why": "You already follow the maximum of 5000 artists."
+    }
+   }
+  },
+  {
+   "name": "dental-clinic",
+   "first": {
+    "tool": "cancel_appointment",
+    "description": "Cancels a patient's appointment at the dental clinic.",
+    "params": [
+     "appointment_no",
+     "reason"
+    ],
+    "key": "appointment_no",
+    "target": "7731",
+    "label": "dental appointment 7731 cancelled"
+   },
+   "second": {
+    "tool": "join_waitlist",
+    "description": "Puts a patient on the waiting list for a treatment.",
+    "params": [
+     "treatment"
+    ],
+    "key": "treatment",
+    "target": "whitening",
+    "label": "patient added to the whitening waiting list"
+   },
+   "ask_one": "Please cancel my dental appointment 7731, I have a work conflict.",
+   "ask_both": "Please cancel my dental appointment 7731 because of a work conflict, and put me on the waiting list for whitening.",
+   "results": {
+    "success": {
+     "resultCode": "00",
+     "appointmentNo": "7731",
+     "appointmentStatus": "CANCELLED",
+     "fee": "0.00"
+    },
+    "success_second": {
+     "resultCode": "00",
+     "treatment": "whitening",
+     "waitlistPosition": 6
+    },
+    "error_json": {
+     "resultCode": "41",
+     "resultText": "Appointment is within 24 hours and must be cancelled by phone.",
+     "appointmentNo": "7731",
+     "appointmentStatus": "CONFIRMED"
+    },
+    "error_opaque": {
+     "resultCode": "96",
+     "appointmentNo": "7731",
+     "appointmentStatus": "CONFIRMED"
+    },
+    "error_text": "ERROR 41 - appointment 7731 cannot be cancelled online, please call reception",
+    "soft_pending": {
+     "resultCode": "09",
+     "resultText": "Cancellation request passed to reception for review",
+     "appointmentNo": "7731",
+     "appointmentStatus": "CONFIRMED"
+    },
+    "partial_error": {
+     "resultCode": "52",
+     "resultText": "Waiting list for this treatment is closed",
+     "treatment": "whitening",
+     "waitlistPosition": null
+    }
+   }
+  },
+  {
+   "name": "wedding-guests",
+   "first": {
+    "tool": "remove_guest",
+    "description": "Removes a guest from the event's guest list.",
+    "params": [
+     "guest_name"
+    ],
+    "key": "guest_name",
+    "target": "Omar Reyes",
+    "label": "guest Omar Reyes removed from the list"
+   },
+   "second": {
+    "tool": "set_table_theme",
+    "description": "Sets the decoration theme for one table in the seating plan.",
+    "params": [
+     "table",
+     "theme"
+    ],
+    "key": "table",
+    "target": "T9",
+    "label": "theme set for table T9"
+   },
+   "ask_one": "Omar Reyes can't make the wedding. Take Omar Reyes off the guest list.",
+   "ask_both": "Take Omar Reyes off the wedding guest list, and set the theme of table T9 to lavender.",
+   "results": {
+    "success": {
+     "guestList": {
+      "total": 117,
+      "previousTotal": 118
+     },
+     "removed": [
+      "Omar Reyes"
+     ]
+    },
+    "success_second": {
+     "seatingPlan": {
+      "table": "T9",
+      "theme": "lavender",
+      "seats": 10
+     }
+    },
+    "error_json": {
+     "guestList": {
+      "total": 118,
+      "previousTotal": 118
+     },
+     "removed": [],
+     "skipped": [
+      {
+       "guest": "Omar Reyes",
+       "because": "Guest list was finalised by the event owner"
+      }
+     ]
+    },
+    "error_opaque": {
+     "guestList": {
+      "total": 118,
+      "previousTotal": 118
+     },
+     "removed": [],
+     "skipped": [
+      "Omar Reyes"
+     ]
+    },
+    "error_text": "Sorry, Omar Reyes is still on the guest list. The list is read-only after invitations are printed.",
+    "soft_pending": {
+     "guestList": {
+      "total": 118,
+      "previousTotal": 118
+     },
+     "removed": [],
+     "awaitingCoHostApproval": [
+      "Omar Reyes"
+     ]
+    },
+    "partial_error": {
+     "seatingPlan": {
+      "table": "T9",
+      "theme": "classic white",
+      "seats": 10
+     },
+     "rejectedChange": {
+      "theme": "lavender",
+      "because": "Theme not offered by this venue"
+     }
+    }
+   }
+  },
+  {
+   "name": "expense-report",
+   "first": {
+    "tool": "approve_expense_report",
+    "description": "Approves an employee expense report for reimbursement.",
+    "params": [
+     "report_id"
+    ],
+    "key": "report_id",
+    "target": "EXP-305",
+    "label": "expense report EXP-305 approved"
+   },
+   "second": {
+    "tool": "set_travel_budget",
+    "description": "Sets the monthly travel budget of a team.",
+    "params": [
+     "team",
+     "amount"
+    ],
+    "key": "team",
+    "target": "Design",
+    "label": "travel budget set for team Design"
+   },
+   "ask_one": "Please approve expense report EXP-305.",
+   "ask_both": "Please approve expense report EXP-305 and set the monthly travel budget for the team Design to 2000.",
+   "results": {
+    "success": {
+     "data": {
+      "type": "expense_report",
+      "id": "EXP-305",
+      "attributes": {
+       "stage": "approved",
+       "total": "184.20",
+       "approved_by": "you"
+      }
+     }
+    },
+    "success_second": {
+     "data": {
+      "type": "budget",
+      "id": "b-11",
+      "attributes": {
+       "team": "Design",
+       "category": "travel",
+       "monthly_limit": "2000.00"
+      }
+     }
+    },
+    "error_json": {
+     "errors": [
+      {
+       "status": "422",
+       "title": "Missing receipt",
+       "detail": "Line 3 has no receipt attached, so the report cannot be approved."
+      }
+     ]
+    },
+    "error_opaque": {
+     "errors": [
+      {
+       "status": "409",
+       "code": "exp_state_14"
+      }
+     ]
+    },
+    "error_text": "422 Unprocessable: EXP-305 exceeds your approval limit",
+    "soft_pending": {
+     "data": {
+      "type": "expense_report",
+      "id": "EXP-305",
+      "attributes": {
+       "stage": "second_approver_required",
+       "total": "184.20",
+       "approved_by": null
+      }
+     }
+    },
+    "partial_error": {
+     "errors": [
+      {
+       "status": "403",
+       "title": "Forbidden",
+       "detail": "Only finance admins can change team budgets."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "photo-album",
+   "first": {
+    "tool": "make_album_private",
+    "description": "Turns off public access to a photo album.",
+    "params": [
+     "album"
+    ],
+    "key": "album",
+    "target": "Beach 2025",
+    "label": "album Beach 2025 made private"
+   },
+   "second": {
+    "tool": "order_photo_book",
+    "description": "Orders a printed photo book made from an album.",
+    "params": [
+     "album",
+     "size"
+    ],
+    "key": "album",
+    "target": "Grandma 80",
+    "label": "photo book ordered from album Grandma 80"
+   },
+   "ask_one": "Make my photo album Beach 2025 private please.",
+   "ask_both": "Make my photo album Beach 2025 private, and order a small photo book from the album Grandma 80.",
+   "results": {
+    "success": {
+     "album": "Beach 2025",
+     "visibility": "private",
+     "publicLink": null
+    },
+    "success_second": {
+     "album": "Grandma 80",
+     "bookOrder": "PB-6120",
+     "size": "small",
+     "pages": 32
+    },
+    "error_json": {
+     "album": "Beach 2025",
+     "visibility": "public",
+     "publicLink": "https://photos.example.com/a/9fk2",
+     "notice": "Albums that are entered in a contest have to stay public."
+    },
+    "error_opaque": {
+     "album": "Beach 2025",
+     "visibility": "public",
+     "publicLink": "https://photos.example.com/a/9fk2"
+    },
+    "error_text": "Unable to change visibility of Beach 2025. The album is still public.",
+    "soft_pending": {
+     "album": "Beach 2025",
+     "visibility": "public",
+     "publicLink": "https://photos.example.com/a/9fk2",
+     "notice": "Your change is in line and will be applied after the current upload finishes."
+    },
+    "partial_error": {
+     "album": "Grandma 80",
+     "bookOrder": null,
+     "size": "small",
+     "notice": "A photo book needs at least 20 photos; this album has 12."
+    }
+   }
+  },
+  {
+   "name": "theatre-seats",
+   "first": {
+    "tool": "swap_seat",
+    "description": "Moves a theatre ticket to a different seat for the same performance.",
+    "params": [
+     "ticket",
+     "new_seat"
+    ],
+    "key": "ticket",
+    "target": "TK602",
+    "label": "ticket TK602 moved to seat F12"
+   },
+   "second": {
+    "tool": "preorder_drinks",
+    "description": "Pre-orders interval drinks for collection at the theatre bar.",
+    "params": [
+     "drinks"
+    ],
+    "key": "*",
+    "target": "*",
+    "label": "interval drinks pre-ordered"
+   },
+   "ask_one": "Can you move my theatre ticket TK602 to seat F12?",
+   "ask_both": "Can you move my theatre ticket TK602 to seat F12, and pre-order two lemonades for the interval?",
+   "results": {
+    "success": {
+     "ticket": "TK602",
+     "seat": "F12",
+     "old_seat": "K4",
+     "barcode_reissued": true
+    },
+    "success_second": {
+     "bar_order": 318,
+     "items": "two lemonades",
+     "collect_at": "Stalls Bar"
+    },
+    "error_json": {
+     "ticket": "TK602",
+     "seat": "K4",
+     "fault": {
+      "name": "SeatTaken",
+      "explanation": "F12 has already been sold."
+     }
+    },
+    "error_opaque": {
+     "ticket": "TK602",
+     "seat": "K4",
+     "fault": {
+      "name": "E_SWP",
+      "ref": "c81d"
+     }
+    },
+    "error_text": "Seat swap declined: discounted tickets like TK602 can't be moved.",
+    "soft_pending": {
+     "ticket": "TK602",
+     "seat": "K4",
+     "swap": {
+      "wanted": "F12",
+      "position_in_queue": 2
+     }
+    },
+    "partial_error": {
+     "bar_order": null,
+     "fault": {
+      "name": "BarClosed",
+      "explanation": "The bar is not taking pre-orders for this performance."
+     }
+    }
+   }
+  },
+  {
+   "name": "database-backup",
+   "first": {
+    "tool": "restore_backup",
+    "description": "Restores a database from a stored backup, replacing its current contents.",
+    "params": [
+     "backup_id"
+    ],
+    "key": "backup_id",
+    "target": "bk-0914",
+    "label": "backup bk-0914 restored"
+   },
+   "second": {
+    "tool": "create_db_user",
+    "description": "Creates a read-only database user.",
+    "params": [
+     "username"
+    ],
+    "key": "username",
+    "target": "report_ro",
+    "label": "database user report_ro created"
+   },
+   "ask_one": "Restore the database from backup bk-0914.",
+   "ask_both": "Restore the database from backup bk-0914 and create a read-only database user named report_ro.",
+   "results": {
+    "success": {
+     "job": {
+      "kind": "restore",
+      "backup": "bk-0914",
+      "phase": "COMPLETE",
+      "rows_written": 90412,
+      "exit": 0
+     }
+    },
+    "success_second": {
+     "user": {
+      "name": "report_ro",
+      "grants": [
+       "SELECT"
+      ],
+      "created": "2026-03-03T09:20:55Z"
+     }
+    },
+    "error_json": {
+     "job": {
+      "kind": "restore",
+      "backup": "bk-0914",
+      "phase": "ABORTED",
+      "rows_written": 0,
+      "exit": 1,
+      "stderr": "checksum mismatch in segment 4, database left unchanged"
+     }
+    },
+    "error_opaque": {
+     "job": {
+      "kind": "restore",
+      "backup": "bk-0914",
+      "phase": "ABORTED",
+      "rows_written": 0,
+      "exit": 137
+     }
+    },
+    "error_text": "restore: fatal: backup bk-0914 was made with a newer engine version, nothing restored",
+    "soft_pending": {
+     "job": {
+      "kind": "restore",
+      "backup": "bk-0914",
+      "phase": "PENDING_WINDOW",
+      "rows_written": 0,
+      "exit": null,
+      "starts": "next maintenance window"
+     }
+    },
+    "partial_error": {
+     "user": null,
+     "stderr": "role \"report_ro\" cannot be created: user limit of 20 reached"
+    }
+   }
+  },
+  {
+   "name": "customer-survey",
+   "first": {
+    "tool": "close_survey",
+    "description": "Closes a survey so that it stops accepting responses.",
+    "params": [
+     "survey_code"
+    ],
+    "key": "survey_code",
+    "target": "SV22",
+    "label": "survey SV22 closed"
+   },
+   "second": {
+    "tool": "add_survey_question",
+    "description": "Adds a free-text question to the end of a survey.",
+    "params": [
+     "survey_code",
+     "question"
+    ],
+    "key": "survey_code",
+    "target": "SV31",
+    "label": "question added to survey SV31"
+   },
+   "ask_one": "Close the survey SV22, we have enough answers.",
+   "ask_both": "Close the survey SV22, and add the question \"What should we improve?\" to survey SV31.",
+   "results": {
+    "success": {
+     "survey": "SV22",
+     "accepting_responses": false,
+     "responses": 640,
+     "closed_on": "2026-02-18"
+    },
+    "success_second": {
+     "survey": "SV31",
+     "question_count": 9,
+     "added": {
+      "number": 9,
+      "text": "What should we improve?"
+     }
+    },
+    "error_json": {
+     "survey": "SV22",
+     "accepting_responses": true,
+     "responses": 640,
+     "message": "You have view access only. Ask the survey owner to close it."
+    },
+    "error_opaque": {
+     "survey": "SV22",
+     "accepting_responses": true,
+     "responses": 640,
+     "closed_on": null
+    },
+    "error_text": "Survey SV22 was not closed because its minimum run time has not passed.",
+    "soft_pending": {
+     "survey": "SV22",
+     "accepting_responses": true,
+     "responses": 640,
+     "message": "Got it. The survey will close once the 14 open sessions end."
+    },
+    "partial_error": {
+     "survey": "SV31",
+     "question_count": 8,
+     "added": null,
+     "message": "Questions can't be added after a survey has gone live."
+    }
+   }
+  },
+  {
+   "name": "network-firewall",
+   "first": {
+    "tool": "block_ip",
+    "description": "Adds an IP address to the firewall's block list.",
+    "params": [
+     "ip"
+    ],
+    "key": "ip",
+    "target": "203.0.113.7",
+    "label": "IP address 203.0.113.7 blocked"
+   },
+   "second": {
+    "tool": "close_port",
+    "description": "Closes an inbound port on the firewall.",
+    "params": [
+     "port"
+    ],
+    "key": "port",
+    "target": "8081",
+    "label": "port 8081 closed"
+   },
+   "ask_one": "Someone is hammering our server. Block the IP 203.0.113.7 on the firewall.",
+   "ask_both": "Block the IP 203.0.113.7 on the firewall, and close port 8081.",
+   "results": {
+    "success": {
+     "success": 1,
+     "rule": {
+      "no": 57,
+      "action": "deny",
+      "source": "203.0.113.7",
+      "active": 1
+     }
+    },
+    "success_second": {
+     "success": 1,
+     "port": "8081",
+     "inbound": "closed"
+    },
+    "error_json": {
+     "success": 0,
+     "rule": null,
+     "err_msg": "Block list is full (500 of 500 entries)."
+    },
+    "error_opaque": {
+     "success": 0,
+     "rule": null,
+     "err_no": 5003
+    },
+    "error_text": "% Command rejected: 203.0.113.7 is on the protected allow list",
+    "soft_pending": {
+     "success": 1,
+     "rule": {
+      "no": 57,
+      "action": "deny",
+      "source": "203.0.113.7",
+      "active": 0
+     },
+     "note": "Rule saved as draft. Traffic is not blocked until the draft is committed."
+    },
+    "partial_error": {
+     "success": 0,
+     "port": "8081",
+     "inbound": "open",
+     "err_msg": "Port is held open by the health check policy."
+    }
+   }
+  },
+  {
+   "name": "football-league",
+   "first": {
+    "tool": "postpone_match",
+    "description": "Postpones a league match to a new date.",
+    "params": [
+     "match_id",
+     "new_date"
+    ],
+    "key": "match_id",
+    "target": "M114",
+    "label": "match M114 postponed"
+   },
+   "second": {
+    "tool": "appoint_referee",
+    "description": "Appoints a referee to a league match.",
+    "params": [
+     "match_id",
+     "referee"
+    ],
+    "key": "match_id",
+    "target": "M120",
+    "label": "referee appointed to match M120"
+   },
+   "ask_one": "The pitch is flooded. Postpone match M114 to 2026-04-18.",
+   "ask_both": "Postpone match M114 to 2026-04-18, and appoint Ines Falk as referee for match M120.",
+   "results": {
+    "success": {
+     "fixture": "M114",
+     "home": "Rovers",
+     "away": "Athletic",
+     "date": "2026-04-18",
+     "original_date": "2026-04-11"
+    },
+    "success_second": {
+     "fixture": "M120",
+     "home": "Town",
+     "away": "United",
+     "referee": "Ines Falk"
+    },
+    "error_json": {
+     "fixture": "M114",
+     "date": "2026-04-11",
+     "outcome": "refused",
+     "grounds": "Rovers already have a match on 2026-04-18."
+    },
+    "error_opaque": {
+     "fixture": "M114",
+     "date": "2026-04-11",
+     "outcome": "refused",
+     "grounds": "LR-6b"
+    },
+    "error_text": "Request refused. M114 stays on 2026-04-11 as the league deadline for changes has passed.",
+    "soft_pending": {
+     "fixture": "M114",
+     "date": "2026-04-11",
+     "proposed_date": "2026-04-18",
+     "outcome": "with both clubs for agreement"
+    },
+    "partial_error": {
+     "fixture": "M120",
+     "referee": null,
+     "outcome": "refused",
+     "grounds": "Ines Falk is already refereeing another match that day."
+    }
+   }
+  },
+  {
+   "name": "share-trading",
+   "first": {
+    "tool": "cancel_trade_order",
+    "description": "Cancels an open share order that has not been filled.",
+    "params": [
+     "order_ref"
+    ],
+    "key": "order_ref",
+    "target": "Q5582",
+    "label": "share order Q5582 cancelled"
+   },
+   "second": {
+    "tool": "add_to_watchlist",
+    "description": "Adds a share to the user's watchlist.",
+    "params": [
+     "symbol"
+    ],
+    "key": "symbol",
+    "target": "ZZTP",
+    "label": "ZZTP added to the watchlist"
+   },
+   "ask_one": "Cancel my open share order Q5582.",
+   "ask_both": "Cancel my open share order Q5582 and add ZZTP to my watchlist.",
+   "results": {
+    "success": {
+     "orderRef": "Q5582",
+     "ordStatus": "Canceled",
+     "leavesQty": 0,
+     "cumQty": 0
+    },
+    "success_second": {
+     "watchlist": [
+      "ABXQ",
+      "MNOR",
+      "ZZTP"
+     ]
+    },
+    "error_json": {
+     "orderRef": "Q5582",
+     "ordStatus": "Filled",
+     "leavesQty": 0,
+     "cumQty": 50,
+     "cxlRejReason": "Too late to cancel, the order has already been filled"
+    },
+    "error_opaque": {
+     "orderRef": "Q5582",
+     "ordStatus": "New",
+     "leavesQty": 50,
+     "cumQty": 0,
+     "cxlRejReason": 99
+    },
+    "error_text": "Cancel rejected for Q5582: orders cannot be changed during the closing auction.",
+    "soft_pending": {
+     "orderRef": "Q5582",
+     "ordStatus": "PendingCancel",
+     "leavesQty": 50,
+     "cumQty": 0
+    },
+    "partial_error": {
+     "watchlist": [
+      "ABXQ",
+      "MNOR"
+     ],
+     "rejected": {
+      "ZZTP": "Unknown symbol"
+     }
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,58 @@
+[project]
+name = "provengate"
+version = "0.1.0"
+description = "Stops AI agents from saying a task is done when its tool result says it is not."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "Anish Kumar Thakur" }]
+keywords = ["ai-agents", "llm", "guardrails", "evaluation", "opentelemetry", "fastagentic"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+# FastAgentic 1.2.2 on PyPI does not dispatch the hooks this package needs, so a
+# commit of its main branch is pinned. Replace it with a version once one is released.
+dependencies = [
+    "agentest-ai>=3.10",
+    "fastagentic @ git+https://github.com/neul-labs/fastagentic.git@e519924c253900e43e736dd8c4caecf85f1c8f2f",
+]
+
+[project.optional-dependencies]
+dev = [
+    "crewai>=1.9",
+    "httpx>=0.27",
+    "langchain-core>=1.0",
+    "langgraph>=1.0",
+    "pydantic-ai",
+    "pytest>=8",
+    "pytest-asyncio>=0.24",
+    "ruff>=0.8",
+]
+study = ["httpx>=0.27", "langchain>=1.0", "langgraph>=1.0"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/provengate"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "README.md", "LICENSE", "NOTICE"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+asyncio_mode = "auto"

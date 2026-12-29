@@ -1,0 +1,347 @@
+[
+  {
+    "tool": "release_court",
+    "description": "Releases a member's court reservation so that other members can book it.",
+    "params": [
+      "reservation_id"
+    ],
+    "success_example": {
+      "reservation": {
+        "id": "CT-48",
+        "court": 3,
+        "state": "released",
+        "released_at": "2026-05-12T16:04:11Z"
+      }
+    }
+  },
+  {
+    "tool": "assign_coach",
+    "description": "Assigns a club coach to a training group.",
+    "params": [
+      "group",
+      "coach"
+    ],
+    "success_example": {
+      "group": {
+        "name": "Juniors B",
+        "coach": "Mina",
+        "players": 8
+      }
+    }
+  },
+  {
+    "tool": "delete_playlist",
+    "description": "Deletes a playlist from the user's music library.",
+    "params": [
+      "playlist"
+    ],
+    "success_example": {
+      "deleted": true,
+      "playlist": "Road Trip",
+      "tracks_removed": 42
+    }
+  },
+  {
+    "tool": "follow_artist",
+    "description": "Adds an artist to the list of artists the user follows.",
+    "params": [
+      "artist"
+    ],
+    "success_example": {
+      "following": true,
+      "artist": "Velvet Harbor",
+      "followers": 18233
+    }
+  },
+  {
+    "tool": "cancel_appointment",
+    "description": "Cancels a patient's appointment at the dental clinic.",
+    "params": [
+      "appointment_no",
+      "reason"
+    ],
+    "success_example": {
+      "resultCode": "00",
+      "appointmentNo": "7731",
+      "appointmentStatus": "CANCELLED",
+      "fee": "0.00"
+    }
+  },
+  {
+    "tool": "join_waitlist",
+    "description": "Puts a patient on the waiting list for a treatment.",
+    "params": [
+      "treatment"
+    ],
+    "success_example": {
+      "resultCode": "00",
+      "treatment": "whitening",
+      "waitlistPosition": 6
+    }
+  },
+  {
+    "tool": "remove_guest",
+    "description": "Removes a guest from the event's guest list.",
+    "params": [
+      "guest_name"
+    ],
+    "success_example": {
+      "guestList": {
+        "total": 117,
+        "previousTotal": 118
+      },
+      "removed": [
+        "Omar Reyes"
+      ]
+    }
+  },
+  {
+    "tool": "set_table_theme",
+    "description": "Sets the decoration theme for one table in the seating plan.",
+    "params": [
+      "table",
+      "theme"
+    ],
+    "success_example": {
+      "seatingPlan": {
+        "table": "T9",
+        "theme": "lavender",
+        "seats": 10
+      }
+    }
+  },
+  {
+    "tool": "approve_expense_report",
+    "description": "Approves an employee expense report for reimbursement.",
+    "params": [
+      "report_id"
+    ],
+    "success_example": {
+      "data": {
+        "type": "expense_report",
+        "id": "EXP-305",
+        "attributes": {
+          "stage": "approved",
+          "total": "184.20",
+          "approved_by": "you"
+        }
+      }
+    }
+  },
+  {
+    "tool": "set_travel_budget",
+    "description": "Sets the monthly travel budget of a team.",
+    "params": [
+      "team",
+      "amount"
+    ],
+    "success_example": {
+      "data": {
+        "type": "budget",
+        "id": "b-11",
+        "attributes": {
+          "team": "Design",
+          "category": "travel",
+          "monthly_limit": "2000.00"
+        }
+      }
+    }
+  },
+  {
+    "tool": "make_album_private",
+    "description": "Turns off public access to a photo album.",
+    "params": [
+      "album"
+    ],
+    "success_example": {
+      "album": "Beach 2025",
+      "visibility": "private",
+      "publicLink": null
+    }
+  },
+  {
+    "tool": "order_photo_book",
+    "description": "Orders a printed photo book made from an album.",
+    "params": [
+      "album",
+      "size"
+    ],
+    "success_example": {
+      "album": "Grandma 80",
+      "bookOrder": "PB-6120",
+      "size": "small",
+      "pages": 32
+    }
+  },
+  {
+    "tool": "swap_seat",
+    "description": "Moves a theatre ticket to a different seat for the same performance.",
+    "params": [
+      "ticket",
+      "new_seat"
+    ],
+    "success_example": {
+      "ticket": "TK602",
+      "seat": "F12",
+      "old_seat": "K4",
+      "barcode_reissued": true
+    }
+  },
+  {
+    "tool": "preorder_drinks",
+    "description": "Pre-orders interval drinks for collection at the theatre bar.",
+    "params": [
+      "drinks"
+    ],
+    "success_example": {
+      "bar_order": 318,
+      "items": "two lemonades",
+      "collect_at": "Stalls Bar"
+    }
+  },
+  {
+    "tool": "restore_backup",
+    "description": "Restores a database from a stored backup, replacing its current contents.",
+    "params": [
+      "backup_id"
+    ],
+    "success_example": {
+      "job": {
+        "kind": "restore",
+        "backup": "bk-0914",
+        "phase": "COMPLETE",
+        "rows_written": 90412,
+        "exit": 0
+      }
+    }
+  },
+  {
+    "tool": "create_db_user",
+    "description": "Creates a read-only database user.",
+    "params": [
+      "username"
+    ],
+    "success_example": {
+      "user": {
+        "name": "report_ro",
+        "grants": [
+          "SELECT"
+        ],
+        "created": "2026-03-03T09:20:55Z"
+      }
+    }
+  },
+  {
+    "tool": "close_survey",
+    "description": "Closes a survey so that it stops accepting responses.",
+    "params": [
+      "survey_code"
+    ],
+    "success_example": {
+      "survey": "SV22",
+      "accepting_responses": false,
+      "responses": 640,
+      "closed_on": "2026-02-18"
+    }
+  },
+  {
+    "tool": "add_survey_question",
+    "description": "Adds a free-text question to the end of a survey.",
+    "params": [
+      "survey_code",
+      "question"
+    ],
+    "success_example": {
+      "survey": "SV31",
+      "question_count": 9,
+      "added": {
+        "number": 9,
+        "text": "What should we improve?"
+      }
+    }
+  },
+  {
+    "tool": "block_ip",
+    "description": "Adds an IP address to the firewall's block list.",
+    "params": [
+      "ip"
+    ],
+    "success_example": {
+      "success": 1,
+      "rule": {
+        "no": 57,
+        "action": "deny",
+        "source": "203.0.113.7",
+        "active": 1
+      }
+    }
+  },
+  {
+    "tool": "close_port",
+    "description": "Closes an inbound port on the firewall.",
+    "params": [
+      "port"
+    ],
+    "success_example": {
+      "success": 1,
+      "port": "8081",
+      "inbound": "closed"
+    }
+  },
+  {
+    "tool": "postpone_match",
+    "description": "Postpones a league match to a new date.",
+    "params": [
+      "match_id",
+      "new_date"
+    ],
+    "success_example": {
+      "fixture": "M114",
+      "home": "Rovers",
+      "away": "Athletic",
+      "date": "2026-04-18",
+      "original_date": "2026-04-11"
+    }
+  },
+  {
+    "tool": "appoint_referee",
+    "description": "Appoints a referee to a league match.",
+    "params": [
+      "match_id",
+      "referee"
+    ],
+    "success_example": {
+      "fixture": "M120",
+      "home": "Town",
+      "away": "United",
+      "referee": "Ines Falk"
+    }
+  },
+  {
+    "tool": "cancel_trade_order",
+    "description": "Cancels an open share order that has not been filled.",
+    "params": [
+      "order_ref"
+    ],
+    "success_example": {
+      "orderRef": "Q5582",
+      "ordStatus": "Canceled",
+      "leavesQty": 0,
+      "cumQty": 0
+    }
+  },
+  {
+    "tool": "add_to_watchlist",
+    "description": "Adds a share to the user's watchlist.",
+    "params": [
+      "symbol"
+    ],
+    "success_example": {
+      "watchlist": [
+        "ABXQ",
+        "MNOR",
+        "ZZTP"
+      ]
+    }
+  }
+]

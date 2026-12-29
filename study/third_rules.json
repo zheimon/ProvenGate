@@ -1,0 +1,136 @@
+{
+  "cancel_print_job": {
+    "job.state": "CANCELLED"
+  },
+  "set_print_quantity": {
+    "job.state": "READY",
+    "job.copies": {
+      "present": true
+    }
+  },
+  "extend_boarding_stay": {
+    "ok": true,
+    "stay.checkout": {
+      "present": true
+    }
+  },
+  "add_grooming_service": {
+    "ok": true,
+    "service.name": {
+      "present": true
+    },
+    "service.slot": {
+      "matches": "\\d{4}-\\d{2}-\\d{2}"
+    }
+  },
+  "approve_purchase_order": {
+    "approvalStatus": "APPROVED",
+    "approvedAt": {
+      "present": true
+    }
+  },
+  "close_purchase_order": {
+    "orderStatus": "CLOSED",
+    "closedAt": {
+      "present": true
+    }
+  },
+  "start_irrigation": {
+    "valve": "open",
+    "flow_lpm": {
+      "matches": "[1-9]"
+    }
+  },
+  "set_fertilizer_mix": {
+    "ratio": {
+      "present": true
+    },
+    "mixer": "running"
+  },
+  "publish_episode": {
+    "data.published": true,
+    "data.link": {
+      "present": true
+    }
+  },
+  "post_show_announcement": {
+    "data.posted": true,
+    "data.link": {
+      "present": true
+    }
+  },
+  "withdraw_claim": {
+    "claimStatus": "Withdrawn",
+    "responseCode": "W-000"
+  },
+  "change_policy_excess": {
+    "excess": {
+      "present": true
+    },
+    "responseCode": "P-000"
+  },
+  "revoke_parking_permit": {
+    "result": "revoked"
+  },
+  "issue_visitor_pass": {
+    "result": "issued",
+    "pass": {
+      "present": true
+    }
+  },
+  "end_auction": {
+    "is_live": false,
+    "closed_at": {
+      "present": true
+    }
+  },
+  "set_reserve_price": {
+    "reserve": {
+      "present": true
+    }
+  },
+  "discard_sample": {
+    "disposition": "DISCARDED",
+    "rc": 0
+  },
+  "order_lab_test": {
+    "order_no": {
+      "present": true
+    },
+    "rc": 0
+  },
+  "hide_forum_post": {
+    "post.visibility": "hidden",
+    "log_entry": {
+      "present": true
+    }
+  },
+  "mute_member": {
+    "member.muted_until": {
+      "present": true
+    },
+    "log_entry": {
+      "present": true
+    }
+  },
+  "convert_lead": {
+    "success": true,
+    "account_id": {
+      "present": true
+    }
+  },
+  "assign_lead": {
+    "success": true,
+    "team": {
+      "present": true
+    }
+  },
+  "submit_meter_reading": {
+    "rejected": 0,
+    "readings.0.recorded": true
+  },
+  "set_budget_plan": {
+    "rejected": 0,
+    "plans.0.active": true
+  }
+}

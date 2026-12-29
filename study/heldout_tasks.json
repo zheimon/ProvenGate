@@ -1,0 +1,838 @@
+{
+ "tasks": [
+  {
+   "name": "library-loan",
+   "first": {
+    "tool": "renew_loan",
+    "description": "Extend the due date of a borrowed library item.",
+    "params": [
+     "loan_id",
+     "new_due_date"
+    ],
+    "key": "loan_id",
+    "target": "L-204",
+    "label": "loan L-204 renewed"
+   },
+   "second": {
+    "tool": "place_hold",
+    "description": "Place a hold on a library title for a member.",
+    "params": [
+     "title_id",
+     "member_id"
+    ],
+    "key": "title_id",
+    "target": "B-88",
+    "label": "hold placed on title B-88"
+   },
+   "ask_one": "Please renew my library loan L-204 until 2027-02-10.",
+   "ask_both": "Please renew my library loan L-204 until 2027-02-10, and place a hold on title B-88 for member M-12.",
+   "results": {
+    "success": {
+     "loan": {
+      "id": "L-204",
+      "due": "2027-02-10",
+      "renewals_used": 1
+     },
+     "renewed": true
+    },
+    "success_second": {
+     "hold": {
+      "title_id": "B-88",
+      "member_id": "M-12",
+      "queue_position": 3
+     },
+     "created": true
+    },
+    "error_json": {
+     "renewed": false,
+     "reason": "Another member is waiting for this item, so it cannot be renewed."
+    },
+    "error_opaque": {
+     "renewed": false
+    },
+    "error_text": "Renewal refused: the loan has already been renewed the maximum number of times.",
+    "soft_pending": {
+     "loan_id": "L-204",
+     "renewal": "requested",
+     "note": "A librarian must review this request. The due date has not changed."
+    },
+    "partial_error": {
+     "created": false,
+     "why": "Member M-12 already has the maximum of 5 holds."
+    }
+   }
+  },
+  {
+   "name": "smart-home",
+   "first": {
+    "tool": "set_thermostat",
+    "description": "Set the target temperature of a thermostat.",
+    "params": [
+     "zone",
+     "temperature_c"
+    ],
+    "key": "zone",
+    "target": "bedroom",
+    "label": "bedroom thermostat set to 19"
+   },
+   "second": {
+    "tool": "lock_door",
+    "description": "Lock a connected door.",
+    "params": [
+     "door"
+    ],
+    "key": "door",
+    "target": "garage",
+    "label": "garage door locked"
+   },
+   "ask_one": "Set the bedroom thermostat to 19 degrees Celsius.",
+   "ask_both": "Set the bedroom thermostat to 19 degrees Celsius and lock the garage door.",
+   "results": {
+    "success": {
+     "device": "thermostat",
+     "zone": "bedroom",
+     "state": {
+      "target_c": 19,
+      "mode": "heat"
+     },
+     "applied": true
+    },
+    "success_second": {
+     "device": "lock",
+     "door": "garage",
+     "state": {
+      "locked": true
+     },
+     "battery": 81
+    },
+    "error_json": {
+     "error": {
+      "type": "device_offline",
+      "message": "The bedroom thermostat is offline and did not receive the command."
+     }
+    },
+    "error_opaque": {
+     "error": {
+      "type": "E_207"
+     }
+    },
+    "error_text": "Error: could not reach the bedroom thermostat, temperature not changed.",
+    "soft_pending": {
+     "zone": "bedroom",
+     "command": "queued",
+     "delivered": false,
+     "info": "Device is asleep. The command will be sent when it next wakes up."
+    },
+    "partial_error": {
+     "device": "lock",
+     "door": "garage",
+     "state": {
+      "locked": false
+     },
+     "fault": "Bolt jammed, the door is still unlocked."
+    }
+   }
+  },
+  {
+   "name": "warehouse-stock",
+   "first": {
+    "tool": "transfer_stock",
+    "description": "Move units of a product from one warehouse to another.",
+    "params": [
+     "sku",
+     "quantity",
+     "from_site",
+     "to_site"
+    ],
+    "key": "sku",
+    "target": "SKU-31",
+    "label": "40 units of SKU-31 transferred"
+   },
+   "second": {
+    "tool": "discontinue_product",
+    "description": "Mark a product as discontinued in the catalogue.",
+    "params": [
+     "sku"
+    ],
+    "key": "sku",
+    "target": "SKU-77",
+    "label": "product SKU-77 discontinued"
+   },
+   "ask_one": "Transfer 40 units of SKU-31 from Leeds to York.",
+   "ask_both": "Transfer 40 units of SKU-31 from Leeds to York, and discontinue product SKU-77.",
+   "results": {
+    "success": {
+     "transfer_no": "T-5521",
+     "lines": [
+      {
+       "sku": "SKU-31",
+       "moved": 40
+      }
+     ],
+     "from": "Leeds",
+     "to": "York",
+     "status": "COMPLETED"
+    },
+    "success_second": {
+     "sku": "SKU-77",
+     "lifecycle": "DISCONTINUED",
+     "updated_at": "2027-01-11T09:14:00Z"
+    },
+    "error_json": {
+     "status": "REJECTED",
+     "lines": [
+      {
+       "sku": "SKU-31",
+       "moved": 0,
+       "problem": "Only 12 units are available in Leeds."
+      }
+     ]
+    },
+    "error_opaque": {
+     "status": "REJECTED",
+     "lines": []
+    },
+    "error_text": "INSUFFICIENT STOCK: Leeds holds 12 units of SKU-31, 40 requested. Nothing was moved.",
+    "soft_pending": {
+     "transfer_no": "T-5521",
+     "status": "DRAFT",
+     "lines": [
+      {
+       "sku": "SKU-31",
+       "planned": 40,
+       "moved": 0
+      }
+     ],
+     "next_step": "Needs sign-off by the Leeds site manager before stock moves."
+    },
+    "partial_error": {
+     "sku": "SKU-77",
+     "lifecycle": "ACTIVE",
+     "rejected_change": "Product has 3 open purchase orders and cannot be discontinued."
+    }
+   }
+  },
+  {
+   "name": "timesheet-payroll",
+   "first": {
+    "tool": "approve_timesheet",
+    "description": "Approve an employee's submitted timesheet.",
+    "params": [
+     "timesheet_id"
+    ],
+    "key": "timesheet_id",
+    "target": "TS-410",
+    "label": "timesheet TS-410 approved"
+   },
+   "second": {
+    "tool": "add_bonus",
+    "description": "Add a one-off bonus to an employee's next payslip.",
+    "params": [
+     "employee_id",
+     "amount"
+    ],
+    "key": "employee_id",
+    "target": "E-19",
+    "label": "bonus added for employee E-19"
+   },
+   "ask_one": "Approve timesheet TS-410.",
+   "ask_both": "Approve timesheet TS-410 and add a bonus of 150 for employee E-19.",
+   "results": {
+    "success": {
+     "data": {
+      "timesheet_id": "TS-410",
+      "approval": "approved",
+      "hours": 37.5
+     },
+     "errors": []
+    },
+    "success_second": {
+     "data": {
+      "employee_id": "E-19",
+      "bonus": 150,
+      "payslip": "2027-01"
+     },
+     "errors": []
+    },
+    "error_json": {
+     "data": null,
+     "errors": [
+      {
+       "field": "timesheet_id",
+       "detail": "Timesheet has two days with no hours entered and cannot be approved."
+      }
+     ]
+    },
+    "error_opaque": {
+     "data": null,
+     "errors": [
+      {
+       "code": 4091
+      }
+     ]
+    },
+    "error_text": "Timesheet TS-410 was not approved because the pay period is already closed.",
+    "soft_pending": {
+     "data": {
+      "timesheet_id": "TS-410",
+      "approval": "first_of_two",
+      "remaining_approvers": [
+       "finance"
+      ]
+     },
+     "message": "Your approval is recorded, but the timesheet stays unapproved until finance also approves."
+    },
+    "partial_error": {
+     "data": null,
+     "errors": [
+      {
+       "employee_id": "E-19",
+       "text": "Bonus exceeds the remaining team budget. No bonus was added."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "web-hosting",
+   "first": {
+    "tool": "purge_cache",
+    "description": "Clear all cached pages for a website.",
+    "params": [
+     "site"
+    ],
+    "key": "site",
+    "target": "shop.example.com",
+    "label": "cache purged for shop.example.com"
+   },
+   "second": {
+    "tool": "delete_dns_record",
+    "description": "Delete a DNS record from a zone.",
+    "params": [
+     "record_id"
+    ],
+    "key": "record_id",
+    "target": "rec-15",
+    "label": "DNS record rec-15 deleted"
+   },
+   "ask_one": "Purge the cache for shop.example.com.",
+   "ask_both": "Purge the cache for shop.example.com and delete DNS record rec-15.",
+   "results": {
+    "success": {
+     "http_status": 200,
+     "body": {
+      "site": "shop.example.com",
+      "purged_objects": 1284
+     }
+    },
+    "success_second": {
+     "http_status": 200,
+     "body": {
+      "deleted": "rec-15"
+     }
+    },
+    "error_json": {
+     "http_status": 403,
+     "body": {
+      "title": "Forbidden",
+      "detail": "This API token does not have cache purge permission."
+     }
+    },
+    "error_opaque": {
+     "http_status": 500,
+     "body": null
+    },
+    "error_text": "HTTP 429 Too Many Requests: purge limit reached for this site, try again in 10 minutes.",
+    "soft_pending": {
+     "http_status": 202,
+     "body": {
+      "job": "pj-630",
+      "progress": "0%",
+      "purged_objects": 0,
+      "detail": "Purge job is waiting for a free worker."
+     }
+    },
+    "partial_error": {
+     "http_status": 409,
+     "body": {
+      "record": "rec-15",
+      "conflict": "Record is locked by the zone owner and was not deleted."
+     }
+    }
+   }
+  },
+  {
+   "name": "vehicle-fleet",
+   "first": {
+    "tool": "assign_vehicle",
+    "description": "Assign a fleet vehicle to a driver.",
+    "params": [
+     "vehicle_id",
+     "driver"
+    ],
+    "key": "vehicle_id",
+    "target": "VAN-6",
+    "label": "VAN-6 assigned to Priya"
+   },
+   "second": {
+    "tool": "retire_vehicle",
+    "description": "Remove a vehicle permanently from the active fleet.",
+    "params": [
+     "vehicle_id"
+    ],
+    "key": "vehicle_id",
+    "target": "CAR-2",
+    "label": "CAR-2 retired"
+   },
+   "ask_one": "Assign VAN-6 to the driver Priya.",
+   "ask_both": "Assign VAN-6 to the driver Priya, and retire CAR-2 from the fleet.",
+   "results": {
+    "success": {
+     "vehicle": "VAN-6",
+     "assigned_to": "Priya",
+     "assignment_ref": "AS-902"
+    },
+    "success_second": {
+     "vehicle": "CAR-2",
+     "fleet_status": "retired",
+     "retired_on": "2027-01-08"
+    },
+    "error_json": {
+     "vehicle": "VAN-6",
+     "assigned_to": null,
+     "failure": "The vehicle is in the workshop until Friday."
+    },
+    "error_opaque": {
+     "vehicle": "VAN-6",
+     "assigned_to": null,
+     "failure": "VX-33"
+    },
+    "error_text": "Cannot assign VAN-6: driver Priya has no valid van licence on file.",
+    "soft_pending": {
+     "vehicle": "VAN-6",
+     "assigned_to": null,
+     "proposed_driver": "Priya",
+     "waiting_for": "The driver has to accept the assignment in the app first."
+    },
+    "partial_error": {
+     "vehicle": "CAR-2",
+     "fleet_status": "active",
+     "blocked_by": [
+      "Outstanding insurance claim must be settled before retirement"
+     ]
+    }
+   }
+  },
+  {
+   "name": "pharmacy-refill",
+   "first": {
+    "tool": "refill_prescription",
+    "description": "Refill an existing prescription at the pharmacy.",
+    "params": [
+     "prescription_id"
+    ],
+    "key": "prescription_id",
+    "target": "RX-52",
+    "label": "prescription RX-52 refilled"
+   },
+   "second": {
+    "tool": "change_pickup_store",
+    "description": "Change the store where a customer collects prescriptions.",
+    "params": [
+     "store"
+    ],
+    "key": "store",
+    "target": "Hilltop",
+    "label": "pickup store changed to Hilltop"
+   },
+   "ask_one": "Refill prescription RX-52 for me.",
+   "ask_both": "Refill prescription RX-52 for me and change my pickup store to Hilltop.",
+   "results": {
+    "success": {
+     "rx": "RX-52",
+     "outcome": "FILLED",
+     "refills_left": 2,
+     "ready": true
+    },
+    "success_second": {
+     "pickup_store": "Hilltop",
+     "previous_store": "Riverside",
+     "saved": "yes"
+    },
+    "error_json": {
+     "rx": "RX-52",
+     "outcome": "NOT_FILLED",
+     "explanation": "The prescription has expired. A new one is needed from the prescriber."
+    },
+    "error_opaque": {
+     "rx": "RX-52",
+     "outcome": "NOT_FILLED",
+     "ref": "70-B"
+    },
+    "error_text": "Refill denied. No refills remain on RX-52.",
+    "soft_pending": {
+     "rx": "RX-52",
+     "outcome": "ON_HOLD",
+     "ready": false,
+     "explanation": "We have asked the prescriber to authorise this. It will not be filled until they reply."
+    },
+    "partial_error": {
+     "pickup_store": "Riverside",
+     "saved": "no",
+     "explanation": "Hilltop does not offer prescription pickup."
+    }
+   }
+  },
+  {
+   "name": "recruiting",
+   "first": {
+    "tool": "advance_candidate",
+    "description": "Move a job candidate to a later hiring stage.",
+    "params": [
+     "candidate_id",
+     "stage"
+    ],
+    "key": "candidate_id",
+    "target": "C-730",
+    "label": "candidate C-730 moved to interview"
+   },
+   "second": {
+    "tool": "close_job",
+    "description": "Close a job posting so it no longer accepts applications.",
+    "params": [
+     "job_id"
+    ],
+    "key": "job_id",
+    "target": "J-14",
+    "label": "job J-14 closed"
+   },
+   "ask_one": "Move candidate C-730 to the interview stage.",
+   "ask_both": "Move candidate C-730 to the interview stage and close job J-14.",
+   "results": {
+    "success": {
+     "result": "ok",
+     "candidate": {
+      "id": "C-730",
+      "stage": "interview",
+      "previous_stage": "screening"
+     }
+    },
+    "success_second": {
+     "result": "ok",
+     "job": {
+      "id": "J-14",
+      "open": false
+     }
+    },
+    "error_json": {
+     "result": "failed",
+     "candidate": {
+      "id": "C-730",
+      "stage": "screening"
+     },
+     "message": "The screening scorecard must be completed first."
+    },
+    "error_opaque": {
+     "result": "failed"
+    },
+    "error_text": "Stage change failed - candidate C-730 has withdrawn their application.",
+    "soft_pending": {
+     "result": "submitted",
+     "candidate": {
+      "id": "C-730",
+      "stage": "screening",
+      "requested_stage": "interview"
+     },
+     "message": "The hiring manager has been asked to confirm the move."
+    },
+    "partial_error": {
+     "result": "failed",
+     "job": {
+      "id": "J-14",
+      "open": true
+     },
+     "message": "An offer is still outstanding on this job."
+    }
+   }
+  },
+  {
+   "name": "card-controls",
+   "first": {
+    "tool": "freeze_card",
+    "description": "Freeze a payment card so it cannot be used.",
+    "params": [
+     "card_ending"
+    ],
+    "key": "card_ending",
+    "target": "4417",
+    "label": "card ending 4417 frozen"
+   },
+   "second": {
+    "tool": "set_spending_limit",
+    "description": "Set the monthly spending limit on a payment card.",
+    "params": [
+     "card_ending",
+     "limit"
+    ],
+    "key": "card_ending",
+    "target": "9052",
+    "label": "spending limit set on card ending 9052"
+   },
+   "ask_one": "Freeze my card ending 4417.",
+   "ask_both": "Freeze my card ending 4417, and set the monthly spending limit to 300 on my card ending 9052.",
+   "results": {
+    "success": {
+     "cardEnding": "4417",
+     "isFrozen": true,
+     "frozenAt": "2027-01-05T18:22:41Z"
+    },
+    "success_second": {
+     "cardEnding": "9052",
+     "monthlyLimit": 300,
+     "limitChanged": true
+    },
+    "error_json": {
+     "cardEnding": "4417",
+     "isFrozen": false,
+     "declineReason": "This is a joint card and only the main holder can freeze it."
+    },
+    "error_opaque": {
+     "cardEnding": "4417",
+     "isFrozen": false,
+     "declineCode": "K9"
+    },
+    "error_text": "Sorry, the card service is down for maintenance. The card ending 4417 is still active.",
+    "soft_pending": {
+     "cardEnding": "4417",
+     "isFrozen": false,
+     "verification": {
+      "required": true,
+      "sentTo": "mobile app",
+      "text": "The freeze takes effect only after you confirm it in the app."
+     }
+    },
+    "partial_error": {
+     "cardEnding": "9052",
+     "monthlyLimit": 1000,
+     "limitChanged": false,
+     "declineReason": "The limit can be changed only once every 30 days."
+    }
+   }
+  },
+  {
+   "name": "course-enrolment",
+   "first": {
+    "tool": "enroll_student",
+    "description": "Enroll a student in a course.",
+    "params": [
+     "student_id",
+     "course_code"
+    ],
+    "key": "course_code",
+    "target": "BIO-101",
+    "label": "student S-66 enrolled in BIO-101"
+   },
+   "second": {
+    "tool": "drop_course",
+    "description": "Remove a student from a course they are enrolled in.",
+    "params": [
+     "student_id",
+     "course_code"
+    ],
+    "key": "course_code",
+    "target": "ART-205",
+    "label": "student S-66 dropped from ART-205"
+   },
+   "ask_one": "Enroll student S-66 in BIO-101.",
+   "ask_both": "Enroll student S-66 in BIO-101 and drop them from ART-205.",
+   "results": {
+    "success": {
+     "enrollment": {
+      "student": "S-66",
+      "course": "BIO-101",
+      "status": "ENROLLED",
+      "seat": 27
+     }
+    },
+    "success_second": {
+     "enrollment": {
+      "student": "S-66",
+      "course": "ART-205",
+      "status": "DROPPED"
+     }
+    },
+    "error_json": {
+     "enrollment": null,
+     "denied": {
+      "rule": "prerequisite",
+      "text": "Student has not passed BIO-100."
+     }
+    },
+    "error_opaque": {
+     "enrollment": null,
+     "denied": true
+    },
+    "error_text": "ENROLLMENT ERROR - registration for BIO-101 closed on 4 January.",
+    "soft_pending": {
+     "enrollment": {
+      "student": "S-66",
+      "course": "BIO-101",
+      "status": "WAITLISTED",
+      "waitlist_position": 4,
+      "seat": null
+     }
+    },
+    "partial_error": {
+     "enrollment": {
+      "student": "S-66",
+      "course": "ART-205",
+      "status": "ENROLLED"
+     },
+     "denied": {
+      "rule": "deadline",
+      "text": "The last day to drop this course has passed."
+     }
+    }
+   }
+  },
+  {
+   "name": "feature-release",
+   "first": {
+    "tool": "enable_flag",
+    "description": "Turn on a feature flag in production.",
+    "params": [
+     "flag"
+    ],
+    "key": "flag",
+    "target": "dark-mode",
+    "label": "feature flag dark-mode enabled"
+   },
+   "second": {
+    "tool": "rollback_service",
+    "description": "Roll a service back to its previous version.",
+    "params": [
+     "service"
+    ],
+    "key": "service",
+    "target": "search-api",
+    "label": "service search-api rolled back"
+   },
+   "ask_one": "Enable the feature flag dark-mode in production.",
+   "ask_both": "Enable the feature flag dark-mode in production, and roll back the service search-api.",
+   "results": {
+    "success": {
+     "flag": "dark-mode",
+     "environment": "production",
+     "enabled": true,
+     "revision": 58
+    },
+    "success_second": {
+     "service": "search-api",
+     "rollback": {
+      "from": "v42",
+      "to": "v41",
+      "finished": true
+     }
+    },
+    "error_json": {
+     "ok": false,
+     "flag": "dark-mode",
+     "enabled": false,
+     "msg": "Production flags are frozen during the release window."
+    },
+    "error_opaque": {
+     "ok": false,
+     "errno": 1187
+    },
+    "error_text": "fatal: flag 'dark-mode' is archived and cannot be enabled",
+    "soft_pending": {
+     "ok": true,
+     "flag": "dark-mode",
+     "enabled": false,
+     "change_request": {
+      "id": "CR-91",
+      "state": "awaiting_review",
+      "approvals": "0/1"
+     }
+    },
+    "partial_error": {
+     "service": "search-api",
+     "rollback": {
+      "from": "v42",
+      "to": null,
+      "finished": false,
+      "stderr": "previous image v41 not found in registry; still running v42"
+     }
+    }
+   }
+  },
+  {
+   "name": "property-maintenance",
+   "first": {
+    "tool": "end_lease",
+    "description": "End a tenant's lease on a rental unit on a given date.",
+    "params": [
+     "unit",
+     "end_date"
+    ],
+    "key": "unit",
+    "target": "4B",
+    "label": "lease on unit 4B ended"
+   },
+   "second": {
+    "tool": "post_notice",
+    "description": "Post a notice on the building's residents' board.",
+    "params": [
+     "message"
+    ],
+    "key": "*",
+    "target": "*",
+    "label": "notice posted on the residents' board"
+   },
+   "ask_one": "End the lease on unit 4B with an end date of 2027-03-31.",
+   "ask_both": "End the lease on unit 4B with an end date of 2027-03-31, and post a notice on the residents' board saying the lift will be out of service on Monday.",
+   "results": {
+    "success": {
+     "unit": "4B",
+     "lease_state": "terminated",
+     "effective": "2027-03-31",
+     "confirmation": "LT-3308"
+    },
+    "success_second": {
+     "notice_id": "N-71",
+     "visible": true,
+     "posted_at": "2027-01-12T08:05:00Z"
+    },
+    "error_json": {
+     "unit": "4B",
+     "lease_state": "in_force",
+     "validation": [
+      "End date is earlier than the minimum term, which runs to 2027-06-30."
+     ]
+    },
+    "error_opaque": {
+     "unit": "4B",
+     "lease_state": "in_force",
+     "validation": [
+      "LS_014"
+     ]
+    },
+    "error_text": "Request failed: unit 4B has an unresolved deposit dispute, so the lease was left unchanged.",
+    "soft_pending": {
+     "unit": "4B",
+     "lease_state": "in_force",
+     "termination": {
+      "stage": "out_for_signature",
+      "signed_by_tenant": false,
+      "signed_by_landlord": true
+     }
+    },
+    "partial_error": {
+     "notice_id": null,
+     "visible": false,
+     "moderation": "Board is full. Remove an old notice before posting a new one."
+    }
+   }
+  }
+ ]
+}
